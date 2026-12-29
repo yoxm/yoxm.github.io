@@ -97,3 +97,18 @@ const TOOLS = [
     tags: ["mortgage", "housing", "home ownership", "renting"],
   },
 ];
+
+// Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
+const STORIES = {
+  EP01: ["The $240", "PDF trap", "Fix a typo, merge pages or redact a PDF in Local PDF Studio. Your file stays in your browser."],
+  EP02: ["Still visible", "in incognito", "See which details your browser reveals. Compare two windows with the Browser Fingerprint Auditor."],
+  EP03: ["What can an", "extension read?", "Check the permissions inside a Chrome extension before you install it."],
+  EP04: ["Your cloud", "storage bill", "See when your photo library outgrows a plan. Compare a decade of cloud bills with a home NAS."],
+  EP05: ["One phone,", "all your keys", "Trace your recovery options before a lost device locks you out of your accounts."],
+  EP06: ["The price", "of ink", "Compare five years of printing with cartridges, refillable tanks and a laser printer."],
+  EP07: ["Your notes,", "your files", "Move documents and Notion exports to local Markdown with the Document & Note Migrator."],
+  EP08: ["Who sees", "your traffic?", "Compare what an internet provider, VPN and encrypted DNS resolver can see."],
+  EP09: ["Fast plan,", "slow Wi-Fi", "See how walls affect your signal and compare the cost of two internet plans."],
+  EP10: ["The cost", "of 1%", "Compare fees over time with the Fee-Drag Simulator. Change the balance and assumptions in the full tool."],
+  EP11: ["Rent or", "buy?", "Explore how the length of your stay changes the numbers in the break-even simulator."],
+};

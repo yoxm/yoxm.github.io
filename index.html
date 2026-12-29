@@ -5,30 +5,28 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none';">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore all 11 free, offline browser tools from Zero Myth Lab Season 1. Your files and inputs stay on your device.">
-  <meta name="theme-color" content="#0b1115">
+  <meta name="theme-color" content="#121617">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta property="og:title" content="Zero Myth Lab · Season 1 Tools">
   <meta property="og:description" content="11 free browser tools. Your files and inputs stay on your device.">
   <meta property="og:type" content="website">
   <title>Zero Myth Lab · Season 1 Tools</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%226%22%20fill=%22%2313221b%22%2F%3E%3Cpath%20d=%22M9%209h14L9%2023h14%22%20fill=%22none%22%20stroke=%22%2322c55e%22%20stroke-width=%222.4%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%226%22%20fill=%22%2313221b%22%2F%3E%3Cpath%20d=%22M9%209h14L9%2023h14%22%20fill=%22none%22%20stroke=%22%2398edc2%22%20stroke-width=%222.4%22%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script src="./tools-data.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#tool-index">Skip to tools</a>
-
-  <header class="site-header">
-    <div class="wrap header-content">
-      <a class="brand" href="#top">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x=".5" y=".5" width="39" height="39" rx="8.5" />
-          <path d="M12 12h16L12 28h16M12 12v4m16 12v-4" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="round" />
-        </svg>
-        <span>Zero Myth Lab</span>
-      </a>
+  <a class="skip" href="#library">Skip to episodes</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Zero Myth Lab">
+      <svg viewBox="0 0 48 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 2h36l-4 8-23 16h22l-4 8H0l4-8 23-16H3zM24 22l19-13-6 13z"/></svg>
+      Zero Myth Lab
+    </a>
+    <div class="links">
+      <a class="browse" href="#library">Episodes</a>
+      <button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved <span id="saved-count"></span></button>
       <a class="channel-link" href="https://www.youtube.com/@ZeroMythLabs" target="_blank" rel="noopener noreferrer" aria-label="Zero Myth Lab on YouTube (opens in a new tab)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="5.5" width="18" height="13" rx="3.5" />
@@ -36,125 +34,123 @@
         </svg>
         YouTube <span aria-hidden="true">↗</span>
       </a>
+      <a class="x-link" href="https://x.com/yooeyou" target="_blank" rel="noopener noreferrer" aria-label="@yooeyou on X (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h6.4l5.2 7L20 2h2l-7.5 8.2L22.8 22h-6.4l-5.7-7.8L3.6 22H1.5l8.3-9L2 2zm3 1.5 12.2 17h2.6L7.6 3.5z"/></svg>
+        <span>@yooeyou</span>
+      </a>
     </div>
-  </header>
-
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-content" data-enter>
-        <div class="hero-copy">
-          <p class="season-label">Season 1 <span aria-hidden="true">/</span> Tool Library</p>
-          <h1 id="hero-title">The local<br><strong>toolkit.</strong></h1>
-          <p class="hero-description">Eleven free browser tools for working with files, checking your privacy, and doing the math. Your inputs stay on your device.</p>
-          <a class="browse-link" href="#tool-index">Browse tools <span aria-hidden="true">↓</span></a>
-        </div>
-
-        <div class="execution" aria-hidden="true">
-          <div class="execution-heading">
-            <span>Local execution</span>
-            <span class="execution-state"><i></i> In browser</span>
-          </div>
-          <svg class="circuit" viewBox="0 0 450 196" fill="none">
-            <defs>
-              <pattern id="circuit-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r=".8" fill="#303c40" />
-              </pattern>
-            </defs>
-            <rect width="450" height="196" fill="url(#circuit-dots)" />
-            <g class="circuit-branches">
-              <path d="M0 32h82l24 24h36m308-24h-82l-24 24h-36M0 164h82l24-24h36m308 24h-82l-24-24h-36M225 0v23m0 150v23" />
-              <circle cx="142" cy="56" r="3" /><circle cx="308" cy="56" r="3" />
-              <circle cx="142" cy="140" r="3" /><circle cx="308" cy="140" r="3" />
-            </g>
-            <g class="circuit-flow">
-              <path d="M110 96h81m68 0h81m-171-4 4 4-4 4m125-8 4 4-4 4" />
-            </g>
-            <rect class="circuit-node" x="44" y="75" width="66" height="42" rx="5" />
-            <rect class="circuit-node" x="340" y="75" width="66" height="42" rx="5" />
-            <rect class="circuit-core" x="191" y="62" width="68" height="68" rx="8" />
-            <g class="circuit-symbols" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M71 86h8l5 5v14H71zM79 86v5h5m-9 5h5m-5 4h5" />
-              <path d="M364 88h18v16h-18zM369 96l3 3 5-6" />
-            </g>
-            <g class="circuit-browser" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="209" y="83" width="32" height="26" rx="3" />
-              <path d="M209 90h32m-26-3.5h1m3 0h1m2 9-4 4 4 4m6-8 4 4-4 4" />
-            </g>
-            <text x="77" y="135">Input</text>
-            <text class="circuit-label" x="225" y="151">Browser</text>
-            <text x="373" y="135">Output</text>
-          </svg>
-          <div class="execution-footer">
-            <span>Network egress</span>
-            <strong>0 B</strong>
-          </div>
-        </div>
+  </div></header>
+  <main class="wrap">
+    <section id="feature" aria-label="Selected episode" tabindex="-1">
+      <div class="story">
+        <div class="meta"><span id="number"></span><span id="topic"></span></div>
+      <div id="details">
+        <h1 id="title"></h1>
+        <p id="hook"></p>
       </div>
-
-      <ul class="trust-bar" aria-label="11 Free Local Tools · connect-src 'none' · 0 Bytes Uploaded · No Accounts">
-        <li><span class="signal-dot" aria-hidden="true"></span>11 Free Local Tools</li>
-        <li><code>connect-src 'none'</code></li>
-        <li>0 Bytes Uploaded</li>
-        <li>No Accounts</li>
-      </ul>
+      <div class="actions">
+        <a id="open" target="_blank" rel="noopener noreferrer"><span>Open tool</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/></svg><span>Copy URL</span></button>
+        <button id="save" aria-label="Save tool" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>Free to use · No uploads · No account</p>
+      </div>
+      <div class="stage">
+        <div class="cover" id="cover">
+          <img id="poster" src="./covers/EP01.jpg" alt="" draggable="false" width="960" height="540">
+          <div id="compare" hidden>
+            <svg viewBox="0 0 800 450" aria-hidden="true">
+              <defs>
+                <linearGradient id="red" x2=".7" y2="1"><stop stop-color="#ac2941"/><stop offset="1" stop-color="#471421"/></linearGradient>
+                <linearGradient id="green" x2=".3" y2="1"><stop stop-color="#084536"/><stop offset="1" stop-color="#139772"/></linearGradient>
+                <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#111" opacity=".21"/></pattern>
+                <clipPath id="split"><rect id="mask" width="400" height="450"/></clipPath>
+                <g id="sheet">
+                  <path d="M0 0h132l40 40v181H0Z" fill="#101215" opacity=".35" transform="translate(5 9)"/>
+                  <path d="M0 0h132l40 40v181H0Z" fill="#fffdf5"/>
+                  <path d="M132 0v40h40" fill="#c8cacc"/>
+                  <rect x="17" y="18" width="59" height="29" rx="4" fill="currentColor"/>
+                  <text x="28" y="39" fill="white" font-size="19" font-weight="800">PDF</text>
+                  <path d="M19 72h119M19 89h88M19 143h130M19 160h100M19 177h56" stroke="#adb6bc" stroke-width="6"/>
+                  <path d="M15 115h136" stroke="currentColor" stroke-width="24" opacity=".18"/>
+                  <path d="M19 115h102" stroke="currentColor" stroke-width="6"/>
+                </g>
+              </defs>
+              <rect width="800" height="450" fill="url(#green)"/>
+              <rect width="800" height="450" fill="url(#dots)"/>
+              <g id="free" transform="translate(600 0)">
+                <text y="87" class="cost">$0</text>
+                <text y="117" class="plan">LOCAL EDITOR</text>
+                <g transform="translate(-84 159) rotate(9 86 110)">
+                  <use href="#sheet" color="#007957"/>
+                  <rect x="118" y="136" width="78" height="78" rx="16" fill="#006d51"/>
+                  <path d="m137 175 14 14 26-30" stroke="white" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g clip-path="url(#split)">
+                <rect width="800" height="450" fill="url(#red)"/>
+                <rect width="800" height="450" fill="url(#dots)"/>
+                <g id="paid" transform="translate(200 0)">
+                  <text y="87" class="cost">$240</text>
+                  <text y="117" class="plan">PER YEAR</text>
+                  <g transform="translate(-84 159) rotate(-9 86 110)">
+                    <use href="#sheet" color="#b2233b"/>
+                    <rect x="118" y="136" width="78" height="78" rx="16" fill="#ac1d39"/>
+                    <path d="M144 173v-7a13 13 0 1 1 26 0v7" stroke="white" stroke-width="6" fill="none"/>
+                    <rect x="137" y="170" width="40" height="28" rx="4" fill="white"/>
+                    <path d="M157 180v8" stroke="#ac1d39" stroke-width="6" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+              <g id="divider" transform="translate(400 0)">
+                <path d="M0 0v450" stroke="white" stroke-width="3"/>
+                <circle cy="225" r="30" fill="#fcfaf3"/>
+                <path d="m-7 217-8 8 8 8m14-16 8 8-8 8" fill="none" stroke="#13181a" stroke-width="4"/>
+              </g>
+            </svg>
+            <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Compare the $240 annual example with the free local editor">
+          </div>
+          <section id="experiment" hidden aria-label="Episode experiment">
+            <h2 id="question"></h2>
+            <div id="demo"></div>
+          </section>
+        </div>
+      <div class="transport">
+        <button id="try"></button>
+        <div id="track" aria-hidden="true"></div>
+        <button id="prev" aria-label="Previous episode"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+        <button id="next" aria-label="Next episode"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+      </div>
+      </div>
     </section>
-
-    <section class="tool-index wrap" id="tool-index" aria-labelledby="index-title" tabindex="-1">
-      <div class="index-heading">
-        <h2 id="index-title">Tool index</h2>
-        <p class="result-count" id="result-count" role="status" hidden></p>
-      </div>
-
-      <div class="toolbar" id="toolbar" hidden>
-        <div class="filters" id="category-filters" role="group" aria-label="Filter by category"></div>
-        <div class="search" role="search">
-          <label class="sr-only" for="tool-search">Search tools</label>
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" />
-          </svg>
-          <input id="tool-search" type="search" placeholder="Search tools…" autocomplete="off" spellcheck="false">
-          <button class="clear-search" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+    <section id="library" tabindex="-1" aria-label="Episode library">
+      <div class="library-head">
+      <div class="heading"><h2>Season 1</h2><span id="count" role="status"></span></div>
+      <div class="controls">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="tool-search" aria-label="Search tools or episodes" aria-keyshortcuts="Meta+k Control+k" autocomplete="off" placeholder="Search tools or episodes">
+          <kbd></kbd>
+          <button id="clear" aria-label="Clear search" hidden>×</button>
         </div>
+        <select id="category-select" aria-label="Filter by category"></select>
       </div>
-
-      <div class="tool-grid" id="tool-grid"></div>
-      <div class="empty-state" id="empty-state" hidden>
-        <h3>No tools found</h3>
-        <p>Try a different keyword or clear the filters.</p>
-        <button class="button button-secondary" id="reset-filters" type="button">Clear filters</button>
       </div>
-      <noscript><p>Enable JavaScript to browse the local tool index.</p></noscript>
+      <div id="episodes"></div>
+      <div id="empty" hidden><h3></h3><p></p><button id="reset">Show all tools</button></div>
+      <noscript>Enable JavaScript to browse the tools.</noscript>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-content">
-      <p>Zero Myth Lab <span aria-hidden="true">/</span> Season 1</p>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
-
-  <template id="tool-card-template">
-    <article class="tool-card">
-      <div class="card-meta">
-        <span class="episode"></span>
-        <span class="card-category"></span>
-      </div>
-      <h3 class="card-title"></h3>
-      <p class="card-hook"></p>
-      <p class="local-pill"><span class="signal-dot" aria-hidden="true"></span>0 B Uploaded · Offline · No Login</p>
-      <div class="card-actions">
-        <a class="button button-primary" target="_blank" rel="noopener noreferrer">Open Tool <span aria-hidden="true">→</span></a>
-        <button class="button button-secondary copy-button" type="button">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <rect x="7" y="7" width="9" height="9" rx="1.5" /><path d="M12 5V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H5" />
-          </svg>
-          <span class="copy-label">Copy URL</span>
-        </button>
-      </div>
+  <footer class="wrap"><span>Zero Myth Lab</span><a href="#top">Back to top ↑</a></footer>
+  <template id="row">
+    <article>
+      <button class="pick">
+        <span class="still"><img src="./covers/EP01.jpg" width="400" height="225" alt="" loading="lazy"></span>
+        <span class="summary"><small></small><strong></strong></span>
+      </button>
+      <a class="direct" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </article>
   </template>
-
   <p class="sr-only" id="copy-status" role="status"></p>
   <dialog class="copy-dialog" id="copy-dialog" aria-labelledby="copy-dialog-title">
     <h2 id="copy-dialog-title">Copy tool URL</h2>
