@@ -58,7 +58,7 @@ const topics = {
   EP07: "Why owning your own documents now costs $220 a year $2,200",
   EP08: "Why you don't actually need a $12 monthly VPN $144/yr",
   EP09: "Why your Wi-Fi is still slow on gigabit internet $95 $45",
-  EP10: "Why a 1% investing fee costs you $500,000 $500k",
+  EP10: "How a 1.50% advisor and fund fee stack costs $500,000 vs a 0.03% ETF why a 1% investing fee $500k",
   EP11: "Why buying a house takes 10 years to beat rent",
 };
 

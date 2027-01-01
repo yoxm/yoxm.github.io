@@ -85,7 +85,7 @@ const TOOLS = [
     title: "Expense Ratio Fee-Drag Simulator",
     url: "https://yoxm.github.io/fee-drag-simulator/",
     category: "Personal Finance",
-    hook: "Calculate the 30-year compounding cost of a 1% advisor/fund fee vs a 0.03% index fund.",
+    hook: "Calculate the 35-year compounding cost of a 1.50% advisor and fund fee stack vs a 0.03% index ETF.",
     tags: ["etf", "mutual fund", "investment fees", "compound interest"],
   },
   {
@@ -109,6 +109,6 @@ const STORIES = {
   EP07: ["Your notes,", "your files", "Move documents and Notion exports to local Markdown with the Document & Note Migrator."],
   EP08: ["Who sees", "your traffic?", "Compare what an internet provider, VPN and encrypted DNS resolver can see."],
   EP09: ["Fast plan,", "slow Wi-Fi", "See how walls affect your signal and compare the cost of two internet plans."],
-  EP10: ["The cost", "of 1%", "Compare fees over time with the Fee-Drag Simulator. Change the balance and assumptions in the full tool."],
+  EP10: ["The cost", "of 1.50%", "Compare fees over time with the Fee-Drag Simulator. Change the balance and assumptions in the full tool."],
   EP11: ["Rent or", "buy?", "Explore how the length of your stay changes the numbers in the break-even simulator."],
 };
