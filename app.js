@@ -4,6 +4,16 @@ function normalizeSearch(value) {
   return value.normalize("NFKC").toLowerCase();
 }
 
+function sortIndexTools(tools, mode = "lock") {
+  return [...tools].sort((a, b) => {
+    if (mode === "lock") {
+      const diff = (INDEX_METRICS[b.episode]?.tier || 0) - (INDEX_METRICS[a.episode]?.tier || 0);
+      if (diff !== 0) return diff;
+    }
+    return a.episode.localeCompare(b.episode);
+  });
+}
+
 function filterTools(tools, category = "", query = "") {
   const terms = normalizeSearch(query)
     .replace(/\bep(?:isode)?\s*0*(\d+)\b/g, (_, number) => "ep" + number.padStart(2, "0"))
@@ -277,6 +287,16 @@ function initHub() {
     $("#topic").textContent = tool.category;
     $("#hook").textContent = hook;
     stage(tool.episode);
+    const metric = INDEX_METRICS[tool.episode];
+    if (metric && $("#verdict-stamp")) {
+      $("#verdict-stamp").dataset.tier = String(metric.tier);
+      $("#stamp-verdict").textContent = metric.verdict;
+      $("#stamp-lock").textContent = metric.lockIn;
+      $("#stamp-delta").textContent = metric.delta;
+    }
+    document.querySelectorAll("#index-body tr").forEach(tr => {
+      tr.setAttribute("aria-current", String(tr.dataset.episode === tool.episode));
+    });
     $("#open").href = tool.url;
     $("#open").setAttribute("aria-label", "Open " + tool.title + " in a new tab");
     if (animate) {
@@ -430,6 +450,87 @@ function initHub() {
     }
   });
   window.addEventListener("hashchange", route);
+
+  const indexBody = $("#index-body");
+  const sortBtns = [...document.querySelectorAll(".sort-btn")];
+  let indexSortMode = "lock";
+  function renderIndex() {
+    if (!indexBody) return;
+    const ordered = sortIndexTools(TOOLS, indexSortMode);
+    indexBody.replaceChildren(...ordered.map(tool => {
+      const m = INDEX_METRICS[tool.episode];
+      const tr = document.createElement("tr");
+      tr.dataset.episode = tool.episode;
+      tr.tabIndex = 0;
+      tr.setAttribute("aria-current", String(current === tool));
+
+      const tdEp = document.createElement("td");
+      const epSpan = document.createElement("span");
+      epSpan.className = "ep-code";
+      epSpan.textContent = tool.episode;
+      tdEp.append(epSpan);
+
+      const tdTrap = document.createElement("td");
+      const tTitle = document.createElement("span");
+      tTitle.className = "trap-title";
+      tTitle.textContent = tool.title;
+      const tBasis = document.createElement("span");
+      tBasis.className = "trap-basis";
+      tBasis.textContent = m.basis;
+      tdTrap.append(tTitle, tBasis);
+
+      const tdStamp = document.createElement("td");
+      const sPill = document.createElement("span");
+      sPill.className = "stamp-pill";
+      sPill.textContent = m.verdict;
+      tdStamp.append(sPill);
+
+      const tdLock = document.createElement("td");
+      const lPill = document.createElement("span");
+      lPill.className = "tier-pill";
+      lPill.dataset.tier = String(m.tier);
+      lPill.textContent = m.lockIn;
+      tdLock.append(lPill);
+
+      const tdGap = document.createElement("td");
+      const gMain = document.createElement("span");
+      gMain.className = "gap-main";
+      gMain.textContent = m.delta;
+      const gSub = document.createElement("span");
+      gSub.className = "gap-sub";
+      gSub.textContent = m.benchmark;
+      tdGap.append(gMain, gSub);
+
+      const tdAct = document.createElement("td");
+      const openLink = document.createElement("a");
+      openLink.className = "row-open";
+      openLink.href = tool.url;
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+      openLink.textContent = "Open ↗";
+      openLink.addEventListener("click", e => e.stopPropagation());
+      tdAct.append(openLink);
+
+      tr.append(tdEp, tdTrap, tdStamp, tdLock, tdGap, tdAct);
+      tr.addEventListener("click", () => choose(tool, true));
+      tr.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target === openLink) return;
+          e.preventDefault();
+          choose(tool, true);
+        }
+      });
+      return tr;
+    }));
+  }
+  sortBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      indexSortMode = btn.dataset.sort;
+      sortBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      renderIndex();
+    });
+  });
+  renderIndex();
   route();
 }
 

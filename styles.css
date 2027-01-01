@@ -47,7 +47,46 @@ header {border-bottom:1px solid var(--line)}
 #topic {border-left:1px solid #53605f;padding-left:13px}
 h1 {font-size:clamp(3rem,5.55vw,5.35rem);letter-spacing:-.04em;line-height:1;font-weight:720;text-wrap:balance}
 h1 em {font:italic 1.04em/.98 Georgia,serif;color:var(--mint);letter-spacing:-.04em}
-#hook {margin:21px 0 28px;max-width:45ch;color:#b9c2c2;font-size:clamp(1rem,1.28vw,1.15rem);line-height:1.55}
+#hook {margin:21px 0 18px;max-width:45ch;color:#b9c2c2;font-size:clamp(1rem,1.28vw,1.15rem);line-height:1.55}
+dl,dt,dd {margin:0}
+.verdict-stamp {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px;padding:11px 13px;border-radius:10px;border:1px solid #354341;background:#171d1e}
+.verdict-stamp dt {font:600 .66rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.verdict-stamp dd {margin-top:4px;font:700 .83rem/1.25 ui-monospace,Menlo,monospace;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stamp-verdict {color:#ffd479}
+#stamp-delta {color:var(--mint)}
+.verdict-stamp[data-tier="4"] {border-color:#8c3a44;background:#1d1618}
+.verdict-stamp[data-tier="4"] #stamp-verdict {color:#ff8e99}
+#index {border-top:1px solid var(--line);padding:42px 0 58px;scroll-margin-top:12px}
+.index-head {display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
+.eyebrow {font:700 .72rem/1.3 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:var(--mint);margin-bottom:6px}
+.index-sub {color:var(--mute);max-width:64ch;font-size:.93rem;margin-top:7px}
+.index-sort {display:flex;gap:8px;flex-shrink:0}
+.sort-btn {min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #394142;background:#191e20;font-size:.83rem;font-weight:600;color:#cfd6d6}
+.sort-btn[aria-pressed=true] {border-color:var(--mint);background:#1b2c25;color:var(--mint)}
+.index-wrap {overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#161b1c}
+.index-table {width:100%;border-collapse:collapse;font-size:.9rem;min-width:760px}
+.index-table th {text-align:left;padding:13px 15px;font:600 .72rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);background:#192022}
+.index-table td {padding:14px 15px;border-bottom:1px solid #252c2e;vertical-align:middle}
+.index-table tr:last-child td {border-bottom:0}
+.index-table tbody tr {cursor:pointer}
+.index-table tbody tr:hover {background:#1d2526}
+.index-table tbody tr[aria-current="true"] {background:#1b2924}
+.ep-code {font:700 .78rem/1 ui-monospace,Menlo,monospace;color:var(--mint)}
+.trap-title {font-weight:650;display:block;color:var(--ink)}
+.trap-basis {font-size:.79rem;color:var(--mute);display:block;margin-top:3px}
+.stamp-pill,.tier-pill {display:inline-block;padding:4px 8px;border-radius:6px;font:700 .72rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap}
+.stamp-pill {border:1px solid #594b2c;background:#262116;color:#ffd479}
+.tier-pill {border:1px solid #3c4849;background:#1e2526;color:#d6dfdf}
+.tier-pill[data-tier="4"] {border:2px solid #a94452;background:#2a171b;color:#ff9ea8}
+.tier-pill[data-tier="3"] {border:1px dashed #8a6834;background:#251f15;color:#ffd280}
+.gap-main {font:700 .88rem/1.2 ui-monospace,Menlo,monospace;color:var(--mint);display:block}
+.gap-sub {font:500 .74rem/1.2 ui-monospace,Menlo,monospace;color:var(--mute);display:block;margin-top:3px}
+.row-open {display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:7px;border:1px solid #3d4847;font-size:.8rem;font-weight:600;color:var(--mint);white-space:nowrap}
+.row-open:hover {background:#23332c}
+@media(max-width:860px) {
+  .verdict-stamp {grid-template-columns:1fr;gap:7px;margin:12px 0 4px}
+  .index-head {flex-direction:column;align-items:flex-start;gap:14px}
+}
 .actions {gap:10px}
 .actions>*,#reset,dialog button,.demo-action {min-height:50px;padding:0 19px;gap:10px;justify-content:center;border-radius:9px;border:1px solid #40494a;font-size:.94rem;font-weight:630}
 #open,#reset,dialog button,.demo-action {background:var(--mint);color:#0e261c;border-color:transparent}

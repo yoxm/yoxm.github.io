@@ -26,6 +26,7 @@
     </a>
     <div class="links">
       <a class="browse" href="#library">Episodes</a>
+      <a class="browse" href="#index">Index</a>
       <button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved <span id="saved-count"></span></button>
       <a class="channel-link" href="https://www.youtube.com/@ZeroMythLabs" target="_blank" rel="noopener noreferrer" aria-label="Zero Myth Lab on YouTube (opens in a new tab)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
@@ -47,6 +48,11 @@
       <div id="details">
         <h1 id="title"></h1>
         <p id="hook"></p>
+        <dl class="verdict-stamp" id="verdict-stamp" aria-label="Forensic audit rating">
+          <div><dt>Verdict</dt><dd id="stamp-verdict"></dd></div>
+          <div><dt>Lock-In Tier</dt><dd id="stamp-lock"></dd></div>
+          <div><dt>Modeled Impact</dt><dd id="stamp-delta"></dd></div>
+        </dl>
       </div>
       <div class="actions">
         <a id="open" target="_blank" rel="noopener noreferrer"><span>Open tool</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -139,6 +145,34 @@
       <div id="episodes"></div>
       <div id="empty" hidden><h3></h3><p></p><button id="reset">Show all tools</button></div>
       <noscript>Enable JavaScript to browse the tools.</noscript>
+    </section>
+    <section id="index" tabindex="-1" aria-label="The Zero Myth Index">
+      <div class="index-head">
+        <div>
+          <p class="eyebrow">PROPRIETARY AUDIT TAXONOMY</p>
+          <h2>The Zero Myth Index</h2>
+          <p class="index-sub">All 11 Season 1 audits graded by modeled cost gap and ecosystem lock-in severity (L1 Promo Hike → L4 Hostage Lock). Select any row to load its interactive proof.</p>
+        </div>
+        <div class="index-sort" role="group" aria-label="Sort audit index">
+          <button type="button" class="sort-btn" data-sort="lock" aria-pressed="true">Highest Lock-In</button>
+          <button type="button" class="sort-btn" data-sort="episode" aria-pressed="false">Episode Order</button>
+        </div>
+      </div>
+      <div class="index-wrap">
+        <table class="index-table">
+          <thead>
+            <tr>
+              <th scope="col">EP</th>
+              <th scope="col">Audited Trap &amp; Tool</th>
+              <th scope="col">Forensic Stamp</th>
+              <th scope="col">Lock-In Tier</th>
+              <th scope="col">Modeled Gap</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="index-body"></tbody>
+        </table>
+      </div>
     </section>
   </main>
   <footer class="wrap"><span>Zero Myth Lab</span><a href="#top">Back to top ↑</a></footer>
