@@ -31,6 +31,7 @@ const expectedTools = [
   ["EP09", "Wi-Fi Wall Loss & Mesh Simulator", "wifi-wall-loss-simulator", "Hardware & Network"],
   ["EP10", "Expense Ratio Fee-Drag Simulator", "fee-drag-simulator", "Personal Finance"],
   ["EP11", "Rent vs Buy Break-Even Simulator", "rent-vs-buy-simulator", "Personal Finance"],
+  ["EP12", "Data Broker Opt-Out Studio", "data-broker-optout-studio", "Privacy & Security"],
 ];
 
 function makeContext(globals = {}) {
@@ -95,7 +96,7 @@ test("site sources contain no programmatic network APIs", () => {
   }
 });
 
-test("the catalog contains all 11 episodes with exact titles, categories, and URLs in order", () => {
+test("the catalog contains all 12 episodes with exact titles, categories, and URLs in order", () => {
   assert.deepEqual(
     catalog.map(({ episode, title, url, category }) => [episode, title, url, category]),
     expectedTools.map(([episode, title, slug, category]) => [episode, title, `${host}${slug}/`, category]),
@@ -109,7 +110,7 @@ test("the catalog contains all 11 episodes with exact titles, categories, and UR
 test("category filters return the expected episode IDs", () => {
   assert.deepEqual(JSON.parse(runInContext("JSON.stringify(TOOL_CATEGORIES)", context)), expectedCategories);
   assert.deepEqual(episodes("", "  "), expectedTools.map(([episode]) => episode));
-  assert.deepEqual(episodes("Privacy & Security", ""), ["EP02", "EP03", "EP05", "EP08"]);
+  assert.deepEqual(episodes("Privacy & Security", ""), ["EP02", "EP03", "EP05", "EP08", "EP12"]);
   assert.deepEqual(episodes("Documents & Storage", ""), ["EP01", "EP04", "EP07"]);
   assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09"]);
   assert.deepEqual(episodes("Personal Finance", ""), ["EP10", "EP11"]);
@@ -167,6 +168,7 @@ test("episode shortcuts match exactly, including spaced and full-width input", (
   assert.deepEqual(episodes("", "Episode 9 wifi"), ["EP09"]);
   assert.deepEqual(episodes("", "ＥＰ ３"), ["EP03"]);
   assert.deepEqual(episodes("", "ep11"), ["EP11"]);
+  assert.deepEqual(episodes("", "ep12"), ["EP12"]);
   assert.deepEqual(episodes("Personal Finance", "EP1"), []);
 });
 
@@ -187,6 +189,7 @@ test("episode titles and cover phrases are searchable", () => {
   assert.deepEqual(episodes("", "still seen"), ["EP02"]);
   assert.deepEqual(episodes("", "bank tab"), ["EP03"]);
   assert.deepEqual(episodes("", "$2,200"), ["EP07"]);
+  assert.deepEqual(episodes("", "bills forever"), ["EP12"]);
 });
 
 test("demos use the episode assumptions", () => {
@@ -195,9 +198,10 @@ test("demos use the episode assumptions", () => {
   assert.equal(scenarios.EP07[5](10), "$2,199.90");
   assert.equal(scenarios.EP09[5](5), "$3,000");
   assert.equal(scenarios.EP04[5](0), "1,200 GB");
+  assert.equal(scenarios.EP12[5](5), "$645");
 });
 
-test("The Zero Myth Index covers all 11 episodes and sorts by lock-in severity", () => {
+test("The Zero Myth Index covers all 12 episodes and sorts by lock-in severity", () => {
   const metrics = JSON.parse(runInContext("JSON.stringify(INDEX_METRICS)", context));
   for (const [episode] of expectedTools) {
     const m = metrics[episode];
@@ -207,7 +211,7 @@ test("The Zero Myth Index covers all 11 episodes and sorts by lock-in severity",
     assert.ok(m.verdict && m.benchmark && m.delta && m.basis, episode);
   }
   const byLock = JSON.parse(runInContext("JSON.stringify(sortIndexTools(TOOLS, 'lock').map(t => t.episode))", context));
-  assert.deepEqual(byLock.slice(0, 2), ["EP05", "EP06"]);
+  assert.deepEqual(byLock.slice(0, 3), ["EP05", "EP06", "EP12"]);
   const byEp = JSON.parse(runInContext("JSON.stringify(sortIndexTools(TOOLS, 'episode').map(t => t.episode))", context));
   assert.deepEqual(byEp, expectedTools.map(([ep]) => ep));
 });

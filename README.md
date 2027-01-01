@@ -1,6 +1,6 @@
 # Zero Myth Lab
 
-The Season 1 landing page for `yoxm.github.io` catalogs 11 free, client-side tools. Search by title, episode, problem, or tag, and narrow the results by category.
+The Seasons 1–2 landing page for `yoxm.github.io` catalogs 12 free, client-side tools. Search by title, episode, problem, or tag, and narrow the results by category.
 
 ## Local use and GitHub Pages
 
@@ -10,7 +10,7 @@ For GitHub Pages, place those four files and the covers directory in the root of
 
 ## Maintenance and validation
 
-Edit the catalog in `tools-data.js`. The page loads it as a classic script before `app.js`, so Chrome and other browsers can load the same files directly from disk. All fonts are system fonts, and the only outbound links are the 11 tool destinations and the YouTube and X profiles. The CSP appears before the stylesheet and scripts and blocks programmatic network connections.
+Edit the catalog in `tools-data.js`. The page loads it as a classic script before `app.js`, so Chrome and other browsers can load the same files directly from disk. All fonts are system fonts, and the only outbound links are the 12 tool destinations and the YouTube and X profiles. The CSP appears before the stylesheet and scripts and blocks programmatic network connections.
 
 Run the dependency-free tests with Node.js 20 or later:
 
@@ -24,8 +24,8 @@ Search accepts episode numbers such as `EP1`, `EP01` or `Episode 1`. Press ⌘K 
 
 ## Episode links and interactions
 
-Append `#ep01` through `#ep11` to the hub address for a specific episode. The hash selects the corresponding experiment and tool. Copy URL copies the tool destination itself. The episode arrows cycle through matching results. Swipe on a cover or use left and right arrows. The first episode starts on a draggable cost comparison. Choose View cover to switch to swipe navigation.
+Append `#ep01` through `#ep12` to the hub address for a specific episode. The hash selects the corresponding experiment and tool. Copy URL copies the tool destination itself. The episode arrows cycle through matching results. Swipe on a cover or use left and right arrows. The first episode starts on a draggable cost comparison. Choose View cover to switch to swipe navigation.
 
 Episode 02 reads language, screen dimensions and time zone only when the visitor presses Check this browser. The full auditor is a separate tool. The other mini demos illustrate a single assumption or comparison from each episode. The full tools handle detailed scenarios. Only saved episode IDs are persisted, in local storage when available.
 
-Maintain headlines in STORIES in tools-data.js, and search phrases, SCENARIOS and CHECKS in app.js. Keep original 16:9 covers under covers/EPxx.jpg. The 11 cover images come from the episode production outputs. Test reduced motion, rapid switching, bookmark removal, empty results and the range controls in a browser after editing.
+Maintain headlines in STORIES in tools-data.js, and search phrases, SCENARIOS and CHECKS in app.js. Keep original 16:9 covers under covers/EPxx.jpg. The 12 cover images come from the episode production outputs. Test reduced motion, rapid switching, bookmark removal, empty results and the range controls in a browser after editing.

@@ -96,6 +96,14 @@ const TOOLS = [
     hook: "Run exact amortization, closing-cost, maintenance, and opportunity-cost math.",
     tags: ["mortgage", "housing", "home ownership", "renting"],
   },
+  {
+    episode: "EP12",
+    title: "Data Broker Opt-Out Studio",
+    url: "https://yoxm.github.io/data-broker-optout-studio/",
+    category: "Privacy & Security",
+    hook: "Compare $129/yr removal plans against free statutory rights, track 15 freezes and opt-outs, and generate deletion packets in RAM.",
+    tags: ["data brokers", "deleteme", "incogni", "credit freeze", "opt out"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -111,6 +119,7 @@ const STORIES = {
   EP09: ["Fast plan,", "slow Wi-Fi", "See how walls affect your signal and compare the cost of two internet plans."],
   EP10: ["The cost", "of 1.50%", "Compare fees over time with the Fee-Drag Simulator. Change the balance and assumptions in the full tool."],
   EP11: ["Rent or", "buy?", "Explore how the length of your stay changes the numbers in the break-even simulator."],
+  EP12: ["The $129", "broker ransom", "Check off the five free federal credit freezes and generate statutory data-broker deletion letters in RAM."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -202,5 +211,13 @@ const INDEX_METRICS = {
     benchmark: "$252 / $2,172 Eq",
     delta: "Month 114",
     basis: "$400K home at 7.2% ($3,037/mo unrecoverable burn) vs. $2,600 rent + invested cash.",
+  },
+  EP12: {
+    verdict: "PERPETUAL RANSOM",
+    tier: 4,
+    lockIn: "L4 · Re-Listing Loop",
+    benchmark: "$129/yr vs. $0 Law",
+    delta: "$645 / 5 yr",
+    basis: "$129/yr people-search subscription (0 credit freezes) vs. 5 free FCRA freezes + statutory opt-outs.",
   },
 };

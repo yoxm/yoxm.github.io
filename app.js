@@ -70,6 +70,7 @@ const topics = {
   EP09: "Why your Wi-Fi is still slow on gigabit internet $95 $45",
   EP10: "How a 1.50% advisor and fund fee stack costs $500,000 vs a 0.03% ETF why a 1% investing fee $500k",
   EP11: "Why buying a house takes 10 years to beat rent",
+  EP12: "Why $129 data-removal subscriptions never stop billing you bills forever $0 local 0 b uploaded california drop",
 };
 
 
@@ -79,6 +80,7 @@ const SCENARIOS = {
   EP07: ["What do your apps cost?", 1, 10, 10, "Microsoft 365 Personal + Notion Plus at a flat $219.99 a year. Local Markdown costs $0 in subscription fees.", n => (n * 21999 / 100).toLocaleString("en-US", {style:"currency",currency:"USD"})],
   EP09: ["How much extra for the faster plan?", 1, 5, 5, "Comparing $95 and $45 a month, before equipment or other fees.", n => "$" + (n * 600).toLocaleString("en-US")],
   EP10: ["How much goes to fees?", 1, 30, 10, "Example with a fixed $10,000 balance at 1% a year. No returns or compounding.", n => "$" + (n * 100).toLocaleString("en-US")],
+  EP12: ["What does $129/yr removal cost?", 1, 10, 5, "DeleteMe Individual at $129/yr (0 credit freezes included). Statutory opt-outs and 5 federal FCRA freezes cost $0.", n => "$" + (n * 129).toLocaleString("en-US")],
 };
 const CHECKS = {
   EP03: ["Which sites can this permission cover?", ["activeTab", "All URLs"], ["Temporary access to the active tab after a user action.", "Broad access across supported sites, subject to browser restrictions. Check the extension’s requested permissions."]],
@@ -337,7 +339,7 @@ function initHub() {
     $("#clear").hidden = !search.value;
     $("kbd").hidden = Boolean(search.value);
     $("#empty").hidden = results.length > 0;
-    $(".heading h2").textContent = savedOnly ? "Saved tools" : "Season 1";
+    $(".heading h2").textContent = savedOnly ? "Saved tools" : "Seasons 1–2";
     const noSaves = savedOnly && !saved.size;
     $("#empty h3").textContent = noSaves ? "No saved tools yet" : "No matching tools";
     $("#empty p").textContent = noSaves ? "Use the bookmark beside a tool to save it here." :
