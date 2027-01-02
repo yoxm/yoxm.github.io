@@ -140,7 +140,7 @@ test("search combines with categories and returns an empty result for unmatched 
   assert.deepEqual(episodes("Documents & Storage", "offline"), ["EP01"]);
   assert.deepEqual(episodes("Hardware & Network", "offline"), []);
   assert.deepEqual(episodes("", "pdf impossible-query"), []);
-  assert.deepEqual(episodes("", "mortgage"), ["EP11"]);
+  assert.deepEqual(episodes("", "mortgage"), ["EP11", "EP22"]);
   assert.deepEqual(episodes("", ""), expectedTools.map(([episode]) => episode));
 });
 
