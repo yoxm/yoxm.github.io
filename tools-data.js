@@ -152,6 +152,14 @@ const TOOLS = [
     hook: "Compare NSF 42, 53, and 58 pitcher filters against under-sink reverse osmosis TDS rejection and 5-year refill costs.",
     tags: ["water filter", "reverse osmosis", "nsf 42", "nsf 53", "nsf 58", "tds", "humidifier"],
   },
+  {
+    episode: "EP19",
+    title: "Coupon Breakage Auditor",
+    url: "https://yoxm.github.io/credit-card-coupon-breakage-auditor/",
+    category: "Personal Finance",
+    hook: "Audit $695 travel card credits for missed-month breakage and markup haircuts against a free 2% cash-back card.",
+    tags: ["credit card", "travel rewards", "cash back", "annual fee", "coupon breakage", "cpp"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -174,6 +182,7 @@ const STORIES = {
   EP16: ["$99 doorbell,", "$1,099 bill", "Size your cameras, H.265 bitrate, retention days, and month-2 break-even against cloud plans."],
   EP17: ["Roth vs.", "Traditional", "See why prepaying a 30% top bracket loses to filling the 0%, 10%, and 12% retirement buckets first."],
   EP18: ["Pitcher vs.", "reverse osmosis", "See why NSF 42/53 carbon pitchers leave 250 ppm dissolved minerals while costing nearly twice as much as RO."],
+  EP19: ["$695 travel card", "vs. 2% cash", "Audit expired credits, portal markups, and your exact cents-per-point break-even against a free 2% card."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -321,6 +330,14 @@ const INDEX_METRICS = {
     benchmark: "250 ppm vs. 12 ppm RO",
     delta: "$375–$443 / 5 yr",
     basis: "2.5 gal/day (4,562 gal): $836–$878 pitcher refills vs. $435 RO base ($503 with 3:1 drain water).",
+  },
+  EP19: {
+    verdict: "COUPON BREAKAGE TRAP",
+    tier: 2,
+    lockIn: "L2 · Breakage + Markup",
+    benchmark: "$4,069 vs. $3,009",
+    delta: "+$1,060 / 5 yr",
+    basis: "$36K/yr spend at 5% APY: free 2% cash beats $695 travel card recovering $555.50 of $1,200 credits at 1.12 cpp.",
   },
 };
 
