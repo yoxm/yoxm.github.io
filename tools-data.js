@@ -176,6 +176,14 @@ const TOOLS = [
     hook: "Audit 36-month 'free phone' bill credits, early-exit clawbacks, and postpaid fees against buying unlocked plus an MVNO.",
     tags: ["carrier phone", "mvno", "unlocked phone", "bill credits", "verizon", "t-mobile"],
   },
+  {
+    episode: "EP22",
+    title: "Mortgage Payoff vs. Invest",
+    url: "https://yoxm.github.io/mortgage-payoff-vs-invest-simulator/",
+    category: "Personal Finance",
+    hook: "Compare risk-free extra mortgage principal against after-tax index investing and audit third-party biweekly fee traps.",
+    tags: ["mortgage payoff", "invest", "biweekly mortgage", "amortization", "ltcg", "6.5 percent"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -201,6 +209,7 @@ const STORIES = {
   EP19: ["$695 travel card", "vs. 2% cash", "Audit expired credits, portal markups, and your exact cents-per-point break-even against a free 2% card."],
   EP20: ["$160 SLA UPS", "vs. LiFePO4", "See why 12V lead-acid bricks die every 3 years and check whether your PSU rides out a 10 ms vs. 20 ms transfer gap."],
   EP21: ["'Free' $1,000 phone,", "$1,521 trap", "Compare 36-month postpaid bill credits and clawbacks against buying unlocked with a $25/mo MVNO."],
+  EP22: ["6.5% mortgage", "vs. invest", "Balance risk-free payoff math against after-tax equities and expose $1,845 biweekly processor fees."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -372,6 +381,14 @@ const INDEX_METRICS = {
     benchmark: "$3,420 vs. $1,899",
     delta: "$1,521 / 3 yr",
     basis: "1-line $95/mo postpaid 36-mo credit lock-in vs. $999 unlocked phone + $25/mo taxes-included MVNO.",
+  },
+  EP22: {
+    verdict: "BIWEEKLY FEE TRAP",
+    tier: 2,
+    lockIn: "L2 · Processor Middleman",
+    benchmark: "6.50% vs. 6.95% hurdle",
+    delta: "$1,845 fee trap",
+    basis: "$395 setup + $5/mo biweekly processor fee vs. $0 1/12 extra monthly principal auto-pay (+$210.69/mo).",
   },
 };
 

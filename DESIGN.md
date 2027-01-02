@@ -27,3 +27,4 @@ The header, episode return link, social links, network readout and collapsible i
 | 19 | Obsidian-platinum & rose-brass coupon auditor | Audit monthly credit breakage, organic haircuts, and point CPP against a free 2% cash-back card |
 | 20 | Gunmetal & phosphor-cyan oscilloscope bench | Simulate ATX PSU DC-bus hold-up vs. relay transfer gap, Peukert runtime, and 10-year UPS TCO |
 | 21 | Titanium-slate & RF-cyan telecom clawback auditor | Model 36-month bill-credit vesting, early-exit clawbacks, and family-plan flips vs. unlocked + MVNO |
+| 22 | Walnut-navy & brushed-brass balance-scale simulator | Balance risk-free mortgage payoff against after-tax index investing and audit biweekly processor fees |

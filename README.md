@@ -1,6 +1,6 @@
 # Zero Myth Lab
 
-The Seasons 1–2 landing page for `yoxm.github.io` catalogs 21 free, client-side tools. Search by title, episode, problem, or tag, and narrow the results by category.
+The Seasons 1–2 landing page for `yoxm.github.io` catalogs 22 free, client-side tools. Search by title, episode, problem, or tag, and narrow the results by category.
 
 ## Local use and GitHub Pages
 
