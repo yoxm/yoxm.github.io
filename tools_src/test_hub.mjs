@@ -34,6 +34,7 @@ const expectedTools = [
   ["EP12", "Data Broker Opt-Out Studio", "data-broker-optout-studio", "Privacy & Security"],
   ["EP13", "Battery Limit vs. Swap Simulator", "battery-limit-roi-simulator", "Hardware & Network"],
   ["EP14", "After-Tax HYSA vs. T-Bill Desk", "after-tax-yield-ladder", "Personal Finance"],
+  ["EP15", "AI Subscription vs. Token Meter", "ai-subscription-vs-api-meter", "Hardware & Network"],
 ];
 
 function makeContext(globals = {}) {
@@ -98,7 +99,7 @@ test("site sources contain no programmatic network APIs", () => {
   }
 });
 
-test("the catalog contains all 14 episodes with exact titles, categories, and URLs in order", () => {
+test("the catalog contains all 15 episodes with exact titles, categories, and URLs in order", () => {
   assert.deepEqual(
     catalog.map(({ episode, title, url, category }) => [episode, title, url, category]),
     expectedTools.map(([episode, title, slug, category]) => [episode, title, `${host}${slug}/`, category]),
@@ -114,7 +115,7 @@ test("category filters return the expected episode IDs", () => {
   assert.deepEqual(episodes("", "  "), expectedTools.map(([episode]) => episode));
   assert.deepEqual(episodes("Privacy & Security", ""), ["EP02", "EP03", "EP05", "EP08", "EP12"]);
   assert.deepEqual(episodes("Documents & Storage", ""), ["EP01", "EP04", "EP07"]);
-  assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09", "EP13"]);
+  assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09", "EP13", "EP15"]);
   assert.deepEqual(episodes("Personal Finance", ""), ["EP10", "EP11", "EP14"]);
 });
 
@@ -207,7 +208,7 @@ test("demos use the episode assumptions", () => {
   assert.equal(scenarios.EP13[5](3), "1,971 hrs");
 });
 
-test("The Zero Myth Index covers all 14 episodes and sorts by lock-in severity", () => {
+test("The Zero Myth Index covers all 15 episodes and sorts by lock-in severity", () => {
   const metrics = JSON.parse(runInContext("JSON.stringify(INDEX_METRICS)", context));
   for (const [episode] of expectedTools) {
     const m = metrics[episode];

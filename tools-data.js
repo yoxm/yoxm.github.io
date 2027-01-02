@@ -120,6 +120,14 @@ const TOOLS = [
     hook: "Compare bank HYSA interest against state-tax-exempt U.S. Treasury bills, SGOV, and 4-rung auto-roll ladders.",
     tags: ["hysa", "treasury bills", "t-bills", "sgov", "state tax", "yield ladder"],
   },
+  {
+    episode: "EP15",
+    title: "AI Subscription vs. Token Meter",
+    url: "https://yoxm.github.io/ai-subscription-vs-api-meter/",
+    category: "Hardware & Network",
+    hook: "Compare $20 to $200 flat AI plans against metered frontier API pricing plus free local Ollama and MLX inference.",
+    tags: ["ai subscriptions", "chatgpt plus", "api cost", "local llm", "ollama", "tokens"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -138,6 +146,7 @@ const STORIES = {
   EP12: ["The $129", "broker ransom", "Check off the five free federal credit freezes and generate statutory data-broker deletion letters in RAM."],
   EP13: ["The 80%", "battery myth", "Compare daily unplugged hours forfeited today against $19.01 of deferred lithium wear over three years."],
   EP14: ["4.5% HYSA vs.", "4.3% T-bills", "See why state-tax-exempt Treasury bills beat a higher-headline bank savings account in 41 states."],
+  EP15: ["$60 AI stack vs.", "the token meter", "Route routine prompts to a free local model and price the rest at published frontier API rates."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -253,6 +262,14 @@ const INDEX_METRICS = {
     benchmark: "4.30% T-Bill = 4.90% HYSA",
     delta: "+$754 / 5 yr",
     basis: "31 U.S.C. § 3124(a): $50K at 24% fed + 9.3% CA nets 3.27% in T-Bills vs. 3.00% in a 4.50% HYSA.",
+  },
+  EP15: {
+    verdict: "8.1× TOKEN BREAKAGE",
+    tier: 2,
+    lockIn: "L2 · Flat-Rate Breakage",
+    benchmark: "$60/mo vs. $7.45/mo",
+    delta: "$3,153 / 5 yr",
+    basis: "25 prompts/day routed 70% local Ollama/MLX + 30% metered frontier API vs. three $20 flat plans.",
   },
 };
 

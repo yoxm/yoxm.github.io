@@ -275,6 +275,7 @@ const topics = {
   EP12: "Why $129 data-removal subscriptions never stop billing you bills forever $0 local 0 b uploaded california drop",
   EP13: "Why the 80% battery limit costs 20% today to save $19 in year 3 80% cap 100% now $99 year-3 swap",
   EP14: "Why a 4.5% high-yield savings account loses to 4.3% treasury bills hysa t-bill sgov state tax 1099-int",
+  EP15: "Why $60/mo in AI subscriptions costs 8x more than metered API plus local AI chatgpt claude perplexity ollama mlx",
 };
 
 
@@ -287,6 +288,7 @@ const SCENARIOS = {
   EP12: ["What does $129/yr removal cost?", 1, 10, 5, "DeleteMe Individual at $129/yr (0 credit freezes included). Statutory opt-outs and 5 federal FCRA freezes cost $0.", n => "$" + (n * 129).toLocaleString("en-US")],
   EP13: ["How much top buffer is locked?", 1, 5, 3, "Locking out 20% of a 9.0-hour battery forfeits 1.8 hours/day (~$6.34/yr deferred wear on a $99 swap).", n => Math.round(n * 365 * 1.8).toLocaleString("en-US") + " hrs"],
   EP14: ["What does a 4.3% T-bill beat?", 1, 10, 5, "Compounded after-tax gap on $50,000 at 24% federal + 9.3% California tax: 3.268% T-bill vs. 3.0015% HYSA.", n => "$" + Math.round(50000 * (Math.pow(1.03268, n) - Math.pow(1.030015, n))).toLocaleString("en-US")],
+  EP15: ["How much does a $60 AI stack waste?", 1, 5, 5, "$60/mo flat 3-app stack vs. $7.45/mo metered frontier API + $0 local model at 25 prompts/day.", n => "$" + Math.round(n * 12 * (60 - 7.45)).toLocaleString("en-US")],
 };
 const CHECKS = {
   EP03: ["Which sites can this permission cover?", ["activeTab", "All URLs"], ["Temporary access to the active tab after a user action.", "Broad access across supported sites, subject to browser restrictions. Check the extension’s requested permissions."]],
