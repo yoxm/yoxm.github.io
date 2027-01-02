@@ -21,3 +21,4 @@ The header, episode return link, social links, network readout and collapsible i
 | 13 | Anodized graphite & copper/cyan battery test bench | Adjust charge ceiling, cycle load and thermal duty to compare morning usable capacity vs. $99 OEM swap math |
 | 14 | Emerald-slate & warm brass sovereign treasury desk | Compare HYSA, T-Bill, and SGOV after-tax APY, tax-equivalent bank rate, and 4-rung auto-roll ladders |
 | 15 | Indigo-graphite & violet/cyan token meter console | Route daily prompts between free local Ollama/MLX models and metered frontier API pricing |
+| 16 | Slate-steel & amber/emerald NVR rack planner | Patch cameras, stream bitrates, retention days, and ISP-outage survival against cloud doorbell plans |

@@ -128,6 +128,14 @@ const TOOLS = [
     hook: "Compare $20 to $200 flat AI plans against metered frontier API pricing plus free local Ollama and MLX inference.",
     tags: ["ai subscriptions", "chatgpt plus", "api cost", "local llm", "ollama", "tokens"],
   },
+  {
+    episode: "EP16",
+    title: "NVR Bitrate & 5-Year Ransom Planner",
+    url: "https://yoxm.github.io/camera-cloud-vs-local-nvr/",
+    category: "Hardware & Network",
+    hook: "Compare cloud doorbell subscriptions against $0/month local PoE cameras, H.265 retention days, and ISP-outage survival.",
+    tags: ["doorbell camera", "poe", "nvr", "ring", "microsd", "local storage"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -147,6 +155,7 @@ const STORIES = {
   EP13: ["The 80%", "battery myth", "Compare daily unplugged hours forfeited today against $19.01 of deferred lithium wear over three years."],
   EP14: ["4.5% HYSA vs.", "4.3% T-bills", "See why state-tax-exempt Treasury bills beat a higher-headline bank savings account in 41 states."],
   EP15: ["$60 AI stack vs.", "the token meter", "Route routine prompts to a free local model and price the rest at published frontier API rates."],
+  EP16: ["$99 doorbell,", "$1,099 bill", "Size your cameras, H.265 bitrate, retention days, and month-2 break-even against cloud plans."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -270,6 +279,14 @@ const INDEX_METRICS = {
     benchmark: "$60/mo vs. $7.45/mo",
     delta: "$3,153 / 5 yr",
     basis: "25 prompts/day routed 70% local Ollama/MLX + 30% metered frontier API vs. three $20 flat plans.",
+  },
+  EP16: {
+    verdict: "PAYWALLED LENS",
+    tier: 4,
+    lockIn: "L4 · Disabled Playback",
+    benchmark: "$1,100 vs. $133",
+    delta: "$967 / 5 yr",
+    basis: "$99.99 cloud doorbell + $199.99/yr 24/7 plan vs. $109 local PoE doorbell + $24 256GB microSD.",
   },
 };
 
