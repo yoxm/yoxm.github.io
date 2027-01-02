@@ -168,6 +168,14 @@ const TOOLS = [
     hook: "Test PSU DC-bus hold-up vs. relay transfer time, Peukert runtime, and 10-year SLA vs. LiFePO4 battery replacement math.",
     tags: ["ups", "lifepo4", "lead acid", "peukert", "atx hold-up", "battery backup"],
   },
+  {
+    episode: "EP21",
+    title: "Carrier Bill-Credit Auditor",
+    url: "https://yoxm.github.io/carrier-bill-credit-auditor/",
+    category: "Personal Finance",
+    hook: "Audit 36-month 'free phone' bill credits, early-exit clawbacks, and postpaid fees against buying unlocked plus an MVNO.",
+    tags: ["carrier phone", "mvno", "unlocked phone", "bill credits", "verizon", "t-mobile"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -192,6 +200,7 @@ const STORIES = {
   EP18: ["Pitcher vs.", "reverse osmosis", "See why NSF 42/53 carbon pitchers leave 250 ppm dissolved minerals while costing nearly twice as much as RO."],
   EP19: ["$695 travel card", "vs. 2% cash", "Audit expired credits, portal markups, and your exact cents-per-point break-even against a free 2% card."],
   EP20: ["$160 SLA UPS", "vs. LiFePO4", "See why 12V lead-acid bricks die every 3 years and check whether your PSU rides out a 10 ms vs. 20 ms transfer gap."],
+  EP21: ["'Free' $1,000 phone,", "$1,521 trap", "Compare 36-month postpaid bill credits and clawbacks against buying unlocked with a $25/mo MVNO."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -355,6 +364,14 @@ const INDEX_METRICS = {
     benchmark: "$370 vs. $229 (10 yr)",
     delta: "2.7× Runtime",
     basis: "SLA 216 Wh Peukert sag (12.7 min) + 3× $70 replacements vs. 10-yr LiFePO4 pure-sine transfer (34.5 min).",
+  },
+  EP21: {
+    verdict: "BILL-CREDIT LOCK-IN",
+    tier: 3,
+    lockIn: "L3 · 36-Mo Clawback",
+    benchmark: "$3,420 vs. $1,899",
+    delta: "$1,521 / 3 yr",
+    basis: "1-line $95/mo postpaid 36-mo credit lock-in vs. $999 unlocked phone + $25/mo taxes-included MVNO.",
   },
 };
 
