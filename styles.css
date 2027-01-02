@@ -215,7 +215,7 @@ dialog input {width:100%;margin:16px 0}
   .links .channel-link {padding-left:16px}
   .browse {display:none}
   .audit-head {flex-direction:column;align-items:flex-start;gap:14px}
-  .audit-grid {grid-template-columns:1fr}
+  .audit-grid {grid-template-columns:minmax(0,1fr)}
   .audit-card {position:static}
 }
 @media(max-width:700px) {
@@ -245,7 +245,7 @@ dialog input {width:100%;margin:16px 0}
   #open {flex:1 1 140px}
   #copy,#receipt-ep {min-width:98px;flex:1 1 auto}
   #save {width:44px;flex:0 0 44px}
-  .audit-list {grid-template-columns:1fr}
+  .audit-list {grid-template-columns:minmax(0,1fr)}
   .controls {gap:7px}
   .search,select {padding:0 8px;gap:6px}
   .search input::placeholder {font-size:.85rem}
