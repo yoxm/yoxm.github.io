@@ -97,7 +97,7 @@ dl,dt,dd {margin:0}
 #audit {border-top:1px solid var(--line);padding:44px 0 54px;scroll-margin-top:12px}
 .audit-head {display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
 .audit-presets {display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
-.audit-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:24px;align-items:start}
+.audit-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:24px;align-items:start;width:100%}
 .audit-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
 .audit-item {display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px;padding:14px 15px;border-radius:11px;border:1px solid #323b3d;background:#171c1e;min-width:0;max-width:100%}
 .audit-item:hover {border-color:#4b5a58;background:#1b2224}
@@ -215,8 +215,9 @@ dialog input {width:100%;margin:16px 0}
   .links .channel-link {padding-left:16px}
   .browse {display:none}
   .audit-head {flex-direction:column;align-items:flex-start;gap:14px}
-  .audit-grid {grid-template-columns:minmax(0,1fr)}
-  .audit-card {position:static}
+  .audit-grid {display:flex;flex-direction:column;width:100%}
+  .audit-list {width:100%;max-width:100%;box-sizing:border-box}
+  .audit-card {position:static;width:100%;max-width:100%;box-sizing:border-box}
 }
 @media(max-width:700px) {
   .x-link span {display:none}
@@ -245,7 +246,7 @@ dialog input {width:100%;margin:16px 0}
   #open {flex:1 1 140px}
   #copy,#receipt-ep {min-width:98px;flex:1 1 auto}
   #save {width:44px;flex:0 0 44px}
-  .audit-list {grid-template-columns:minmax(0,1fr)}
+  .audit-list {grid-template-columns:100%}
   .controls {gap:7px}
   .search,select {padding:0 8px;gap:6px}
   .search input::placeholder {font-size:.85rem}
