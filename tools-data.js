@@ -136,6 +136,14 @@ const TOOLS = [
     hook: "Compare cloud doorbell subscriptions against $0/month local PoE cameras, H.265 retention days, and ISP-outage survival.",
     tags: ["doorbell camera", "poe", "nvr", "ring", "microsd", "local storage"],
   },
+  {
+    episode: "EP17",
+    title: "Roth vs. Traditional Bracket Auditor",
+    url: "https://yoxm.github.io/roth-vs-traditional-bracket-auditor/",
+    category: "Personal Finance",
+    hook: "Compare top-bracket Roth prepayments against progressive 0%, 10%, and 12% Traditional withdrawal buckets at equal paycheck cost.",
+    tags: ["roth 401k", "traditional 401k", "tax bracket", "retirement", "marginal tax"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -156,6 +164,7 @@ const STORIES = {
   EP14: ["4.5% HYSA vs.", "4.3% T-bills", "See why state-tax-exempt Treasury bills beat a higher-headline bank savings account in 41 states."],
   EP15: ["$60 AI stack vs.", "the token meter", "Route routine prompts to a free local model and price the rest at published frontier API rates."],
   EP16: ["$99 doorbell,", "$1,099 bill", "Size your cameras, H.265 bitrate, retention days, and month-2 break-even against cloud plans."],
+  EP17: ["Roth vs.", "Traditional", "See why prepaying a 30% top bracket loses to filling the 0%, 10%, and 12% retirement buckets first."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -287,6 +296,14 @@ const INDEX_METRICS = {
     benchmark: "$1,100 vs. $133",
     delta: "$967 / 5 yr",
     basis: "$99.99 cloud doorbell + $199.99/yr 24/7 plan vs. $109 local PoE doorbell + $24 256GB microSD.",
+  },
+  EP17: {
+    verdict: "MARGINAL vs EFFECTIVE",
+    tier: 2,
+    lockIn: "L2 · Top-Bracket Prepay",
+    benchmark: "30.0% → 13.5% exit",
+    delta: "+$208,722 / 25 yr",
+    basis: "$14K/yr paycheck sacrifice: $20K pre-tax Traditional ($1,094K net) vs. $14K Roth ($885K) at 7% real.",
   },
 };
 

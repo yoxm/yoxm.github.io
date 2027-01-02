@@ -22,3 +22,4 @@ The header, episode return link, social links, network readout and collapsible i
 | 14 | Emerald-slate & warm brass sovereign treasury desk | Compare HYSA, T-Bill, and SGOV after-tax APY, tax-equivalent bank rate, and 4-rung auto-roll ladders |
 | 15 | Indigo-graphite & violet/cyan token meter console | Route daily prompts between free local Ollama/MLX models and metered frontier API pricing |
 | 16 | Slate-steel & amber/emerald NVR rack planner | Patch cameras, stream bitrates, retention days, and ISP-outage survival against cloud doorbell plans |
+| 17 | Editorial ivory-paper & sapphire/amber tax waterfall | Compare top-slice Roth prepayments against progressive 0%/10%/12% Traditional withdrawal buckets |
