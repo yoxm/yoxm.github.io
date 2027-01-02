@@ -144,6 +144,14 @@ const TOOLS = [
     hook: "Compare top-bracket Roth prepayments against progressive 0%, 10%, and 12% Traditional withdrawal buckets at equal paycheck cost.",
     tags: ["roth 401k", "traditional 401k", "tax bracket", "retirement", "marginal tax"],
   },
+  {
+    episode: "EP18",
+    title: "Water Filter & NSF Spec Bench",
+    url: "https://yoxm.github.io/water-filter-nsf-cost-auditor/",
+    category: "Hardware & Network",
+    hook: "Compare NSF 42, 53, and 58 pitcher filters against under-sink reverse osmosis TDS rejection and 5-year refill costs.",
+    tags: ["water filter", "reverse osmosis", "nsf 42", "nsf 53", "nsf 58", "tds", "humidifier"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -165,6 +173,7 @@ const STORIES = {
   EP15: ["$60 AI stack vs.", "the token meter", "Route routine prompts to a free local model and price the rest at published frontier API rates."],
   EP16: ["$99 doorbell,", "$1,099 bill", "Size your cameras, H.265 bitrate, retention days, and month-2 break-even against cloud plans."],
   EP17: ["Roth vs.", "Traditional", "See why prepaying a 30% top bracket loses to filling the 0%, 10%, and 12% retirement buckets first."],
+  EP18: ["Pitcher vs.", "reverse osmosis", "See why NSF 42/53 carbon pitchers leave 250 ppm dissolved minerals while costing nearly twice as much as RO."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -304,6 +313,14 @@ const INDEX_METRICS = {
     benchmark: "30.0% → 13.5% exit",
     delta: "+$208,722 / 25 yr",
     basis: "$14K/yr paycheck sacrifice: $20K pre-tax Traditional ($1,094K net) vs. $14K Roth ($885K) at 7% real.",
+  },
+  EP18: {
+    verdict: "NSF 42 ILLUSION",
+    tier: 3,
+    lockIn: "L3 · Cartridge Treadmill",
+    benchmark: "250 ppm vs. 12 ppm RO",
+    delta: "$375–$443 / 5 yr",
+    basis: "2.5 gal/day (4,562 gal): $836–$878 pitcher refills vs. $435 RO base ($503 with 3:1 drain water).",
   },
 };
 

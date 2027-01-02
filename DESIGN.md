@@ -23,3 +23,4 @@ The header, episode return link, social links, network readout and collapsible i
 | 15 | Indigo-graphite & violet/cyan token meter console | Route daily prompts between free local Ollama/MLX models and metered frontier API pricing |
 | 16 | Slate-steel & amber/emerald NVR rack planner | Patch cameras, stream bitrates, retention days, and ISP-outage survival against cloud doorbell plans |
 | 17 | Editorial ivory-paper & sapphire/amber tax waterfall | Compare top-slice Roth prepayments against progressive 0%/10%/12% Traditional withdrawal buckets |
+| 18 | Hydro-slate & cyan/mineral-amber municipal water lab | Compare NSF 42/53/58 filtration specs, dissolved TDS rejection, and 5-year pitcher vs. RO costs |

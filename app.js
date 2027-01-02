@@ -278,6 +278,7 @@ const topics = {
   EP15: "Why $60/mo in AI subscriptions costs 8x more than metered API plus local AI chatgpt claude perplexity ollama mlx",
   EP16: "Why a $99 cloud doorbell costs $1,099 over 5 years ring poe nvr reolink microsd no subscription",
   EP17: "Why Roth is always better fails above the 22% tax bracket traditional 401k marginal effective rate",
+  EP18: "What $40 pitcher filters leave in your tap water nsf 42 53 58 reverse osmosis tds white dust humidifier",
 };
 
 
@@ -293,6 +294,7 @@ const SCENARIOS = {
   EP15: ["How much does a $60 AI stack waste?", 1, 5, 5, "$60/mo flat 3-app stack vs. $7.45/mo metered frontier API + $0 local model at 25 prompts/day.", n => "$" + Math.round(n * 12 * (60 - 7.45)).toLocaleString("en-US")],
   EP16: ["What does a $199.99/yr doorbell cost?", 1, 5, 5, "$99.99 cloud doorbell + $199.99/yr 24/7 plan vs. $133 local PoE doorbell + 256GB microSD.", n => "$" + Math.round(99.99 + n * 199.99).toLocaleString("en-US")],
   EP17: ["Traditional lead at equal paycheck?", 5, 35, 25, "$14K/yr take-home cost: $20K Traditional (13.5% exit) vs. $14K Roth at 7% real return.", n => "$" + Math.round(20000 * ((Math.pow(1.07, n) - 1) / 0.07) * 0.865 - 14000 * ((Math.pow(1.07, n) - 1) / 0.07)).toLocaleString("en-US")],
+  EP18: ["5-year pitcher refill cost?", 1, 5, 5, "At 2.5 gal/day, a $38 NSF 53/42 pitcher plus replacement cartridges vs. $435 under-sink RO base.", n => "$" + Math.round(38 + n * 168).toLocaleString("en-US")],
 };
 const CHECKS = {
   EP03: ["Which sites can this permission cover?", ["activeTab", "All URLs"], ["Temporary access to the active tab after a user action.", "Broad access across supported sites, subject to browser restrictions. Check the extension’s requested permissions."]],
