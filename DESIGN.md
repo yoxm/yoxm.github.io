@@ -25,3 +25,4 @@ The header, episode return link, social links, network readout and collapsible i
 | 17 | Editorial ivory-paper & sapphire/amber tax waterfall | Compare top-slice Roth prepayments against progressive 0%/10%/12% Traditional withdrawal buckets |
 | 18 | Hydro-slate & cyan/mineral-amber municipal water lab | Compare NSF 42/53/58 filtration specs, dissolved TDS rejection, and 5-year pitcher vs. RO costs |
 | 19 | Obsidian-platinum & rose-brass coupon auditor | Audit monthly credit breakage, organic haircuts, and point CPP against a free 2% cash-back card |
+| 20 | Gunmetal & phosphor-cyan oscilloscope bench | Simulate ATX PSU DC-bus hold-up vs. relay transfer gap, Peukert runtime, and 10-year UPS TCO |

@@ -39,6 +39,7 @@ const expectedTools = [
   ["EP17", "Roth vs. Traditional Bracket Auditor", "roth-vs-traditional-bracket-auditor", "Personal Finance"],
   ["EP18", "Water Filter & NSF Spec Bench", "water-filter-nsf-cost-auditor", "Hardware & Network"],
   ["EP19", "Coupon Breakage Auditor", "credit-card-coupon-breakage-auditor", "Personal Finance"],
+  ["EP20", "UPS LiFePO4 Hold-Up Bench", "ups-lifepo4-holdup-calculator", "Hardware & Network"],
 ];
 
 function makeContext(globals = {}) {
@@ -103,7 +104,7 @@ test("site sources contain no programmatic network APIs", () => {
   }
 });
 
-test("the catalog contains all 19 episodes with exact titles, categories, and URLs in order", () => {
+test("the catalog contains all 20 episodes with exact titles, categories, and URLs in order", () => {
   assert.deepEqual(
     catalog.map(({ episode, title, url, category }) => [episode, title, url, category]),
     expectedTools.map(([episode, title, slug, category]) => [episode, title, `${host}${slug}/`, category]),
@@ -119,7 +120,7 @@ test("category filters return the expected episode IDs", () => {
   assert.deepEqual(episodes("", "  "), expectedTools.map(([episode]) => episode));
   assert.deepEqual(episodes("Privacy & Security", ""), ["EP02", "EP03", "EP05", "EP08", "EP12"]);
   assert.deepEqual(episodes("Documents & Storage", ""), ["EP01", "EP04", "EP07"]);
-  assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09", "EP13", "EP15", "EP16", "EP18"]);
+  assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09", "EP13", "EP15", "EP16", "EP18", "EP20"]);
   assert.deepEqual(episodes("Personal Finance", ""), ["EP10", "EP11", "EP14", "EP17", "EP19"]);
 });
 
@@ -212,7 +213,7 @@ test("demos use the episode assumptions", () => {
   assert.equal(scenarios.EP13[5](3), "1,971 hrs");
 });
 
-test("The Zero Myth Index covers all 19 episodes and sorts by lock-in severity", () => {
+test("The Zero Myth Index covers all 20 episodes and sorts by lock-in severity", () => {
   const metrics = JSON.parse(runInContext("JSON.stringify(INDEX_METRICS)", context));
   for (const [episode] of expectedTools) {
     const m = metrics[episode];

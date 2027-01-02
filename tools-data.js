@@ -160,6 +160,14 @@ const TOOLS = [
     hook: "Audit $695 travel card credits for missed-month breakage and markup haircuts against a free 2% cash-back card.",
     tags: ["credit card", "travel rewards", "cash back", "annual fee", "coupon breakage", "cpp"],
   },
+  {
+    episode: "EP20",
+    title: "UPS LiFePO4 Hold-Up Bench",
+    url: "https://yoxm.github.io/ups-lifepo4-holdup-calculator/",
+    category: "Hardware & Network",
+    hook: "Test PSU DC-bus hold-up vs. relay transfer time, Peukert runtime, and 10-year SLA vs. LiFePO4 battery replacement math.",
+    tags: ["ups", "lifepo4", "lead acid", "peukert", "atx hold-up", "battery backup"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -183,6 +191,7 @@ const STORIES = {
   EP17: ["Roth vs.", "Traditional", "See why prepaying a 30% top bracket loses to filling the 0%, 10%, and 12% retirement buckets first."],
   EP18: ["Pitcher vs.", "reverse osmosis", "See why NSF 42/53 carbon pitchers leave 250 ppm dissolved minerals while costing nearly twice as much as RO."],
   EP19: ["$695 travel card", "vs. 2% cash", "Audit expired credits, portal markups, and your exact cents-per-point break-even against a free 2% card."],
+  EP20: ["$160 SLA UPS", "vs. LiFePO4", "See why 12V lead-acid bricks die every 3 years and check whether your PSU rides out a 10 ms vs. 20 ms transfer gap."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -338,6 +347,14 @@ const INDEX_METRICS = {
     benchmark: "$4,069 vs. $3,009",
     delta: "+$1,060 / 5 yr",
     basis: "$36K/yr spend at 5% APY: free 2% cash beats $695 travel card recovering $555.50 of $1,200 credits at 1.12 cpp.",
+  },
+  EP20: {
+    verdict: "3-YR TREADMILL",
+    tier: 3,
+    lockIn: "L3 · Consumable Brick",
+    benchmark: "$370 vs. $229 (10 yr)",
+    delta: "2.7× Runtime",
+    basis: "SLA 216 Wh Peukert sag (12.7 min) + 3× $70 replacements vs. 10-yr LiFePO4 pure-sine transfer (34.5 min).",
   },
 };
 

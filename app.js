@@ -280,6 +280,7 @@ const topics = {
   EP17: "Why Roth is always better fails above the 22% tax bracket traditional 401k marginal effective rate",
   EP18: "What $40 pitcher filters leave in your tap water nsf 42 53 58 reverse osmosis tds white dust humidifier",
   EP19: "Why $695 travel credit cards lose to a free 2% cash-back card amex platinum coupon breakage cpp portal",
+  EP20: "Why $160 desk UPS units die every 3 years lead acid vs lifepo4 peukert hold-up transfer time atx",
 };
 
 
@@ -297,6 +298,7 @@ const SCENARIOS = {
   EP17: ["Traditional lead at equal paycheck?", 5, 35, 25, "$14K/yr take-home cost: $20K Traditional (13.5% exit) vs. $14K Roth at 7% real return.", n => "$" + Math.round(20000 * ((Math.pow(1.07, n) - 1) / 0.07) * 0.865 - 14000 * ((Math.pow(1.07, n) - 1) / 0.07)).toLocaleString("en-US")],
   EP18: ["5-year pitcher refill cost?", 1, 5, 5, "At 2.5 gal/day, a $38 NSF 53/42 pitcher plus replacement cartridges vs. $435 under-sink RO base.", n => "$" + Math.round(38 + n * 168).toLocaleString("en-US")],
   EP19: ["Cash-back lead at 5% APY?", 1, 5, 5, "$36K/yr spend: free 2% cash ($720/yr) vs. $695 travel card ($532.50/yr net at 1.12 cpp).", n => "$" + Math.round(((720 - 532.5) / 12) * ((Math.pow(Math.pow(1.05, 1 / 12), n * 12) - 1) / (Math.pow(1.05, 1 / 12) - 1))).toLocaleString("en-US")],
+  EP20: ["10-year SLA battery cost?", 1, 10, 10, "$160 1500VA SLA UPS plus a $70 replacement battery pair every 3 years vs. $229 LiFePO4.", n => "$" + Math.round(160 + Math.floor(n / 3) * 70).toLocaleString("en-US")],
 };
 const CHECKS = {
   EP03: ["Which sites can this permission cover?", ["activeTab", "All URLs"], ["Temporary access to the active tab after a user action.", "Broad access across supported sites, subject to browser restrictions. Check the extension’s requested permissions."]],
