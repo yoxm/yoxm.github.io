@@ -1,0 +1,22 @@
+# Episode companion
+Use the films’ charcoal background, mint actions and original 16:9 thumbnails. Keep the artwork uncropped. Pair a selected episode with a browsable season list. Show the action and next step beside the selected artwork. Keep the search field and list stable as selection changes. Use short, interruptible transitions only for deliberate selection and button feedback. Honor reduced motion. Keep system typography for offline delivery.
+
+## Tool pages
+The header, episode return link, social links, network readout and collapsible instructions remain in the same order. Each standalone page owns its screen styles. Keep all icons, diagrams and type local. Preserve the existing print and export behavior.
+
+| Episode | Visual language | Interaction |
+| --- | --- | --- |
+| 01 | Warm paper and forest green | Drag PDFs or open a generated sample |
+| 02 | Cyan scan lines | A scan animation follows the browser probes. The print is symbolic |
+| 03 | Amber inspection dial | The arc shows the permission score out of 100 |
+| 04 | Blue billing chart | Jump to a year or inspect a month |
+| 05 | Violet dependency map | Highlight lockouts or pause the moving paths |
+| 06 | CMYK print proofs | Compare five-year costs against the most expensive option |
+| 07 | Parchment and typeset notes | Preview Markdown and switch to the subscription audit |
+| 08 | Navy network diagram | Choose an observer and inspect the DNS result |
+| 09 | Teal room section | Wall count, material and client band drive a schematic attenuation view |
+| 10 | Financial terminal | Highlight one balance curve without hiding the others |
+| 11 | Architectural elevations | Stay length and the projected lead update the drawing |
+| 12 | Archival charcoal & manila redaction desk | Check off 15 freezes & opt-outs to redact dossier rows and generate statutory packets in RAM |
+| 13 | Anodized graphite & copper/cyan battery test bench | Adjust charge ceiling, cycle load and thermal duty to compare morning usable capacity vs. $99 OEM swap math |
+| 14 | Emerald-slate & warm brass sovereign treasury desk | Compare HYSA, T-Bill, and SGOV after-tax APY, tax-equivalent bank rate, and 4-rung auto-roll ladders |

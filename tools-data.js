@@ -112,6 +112,14 @@ const TOOLS = [
     hook: "Model 1,000-cycle lithium-ion fade, daily unplugged hours lost to an 80% cap, and $99 OEM swap math.",
     tags: ["battery health", "80 percent limit", "charging", "lithium ion", "iphone battery"],
   },
+  {
+    episode: "EP14",
+    title: "After-Tax HYSA vs. T-Bill Desk",
+    url: "https://yoxm.github.io/after-tax-yield-ladder/",
+    category: "Personal Finance",
+    hook: "Compare bank HYSA interest against state-tax-exempt U.S. Treasury bills, SGOV, and 4-rung auto-roll ladders.",
+    tags: ["hysa", "treasury bills", "t-bills", "sgov", "state tax", "yield ladder"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -129,6 +137,7 @@ const STORIES = {
   EP11: ["Rent or", "buy?", "Explore how the length of your stay changes the numbers in the break-even simulator."],
   EP12: ["The $129", "broker ransom", "Check off the five free federal credit freezes and generate statutory data-broker deletion letters in RAM."],
   EP13: ["The 80%", "battery myth", "Compare daily unplugged hours forfeited today against $19.01 of deferred lithium wear over three years."],
+  EP14: ["4.5% HYSA vs.", "4.3% T-bills", "See why state-tax-exempt Treasury bills beat a higher-headline bank savings account in 41 states."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -236,6 +245,14 @@ const INDEX_METRICS = {
     benchmark: "80% Cap vs. $99 Swap",
     delta: "$19.01 / 3 yr",
     basis: "1,971 unplugged top-buffer hours forfeited over 1,095 days to defer 3.84% wear ($19.01 of a $99 swap).",
+  },
+  EP14: {
+    verdict: "STATE-TAX ILLUSION",
+    tier: 2,
+    lockIn: "L2 · Headline APY Trap",
+    benchmark: "4.30% T-Bill = 4.90% HYSA",
+    delta: "+$754 / 5 yr",
+    basis: "31 U.S.C. § 3124(a): $50K at 24% fed + 9.3% CA nets 3.27% in T-Bills vs. 3.00% in a 4.50% HYSA.",
   },
 };
 
