@@ -104,6 +104,14 @@ const TOOLS = [
     hook: "Compare $129/yr removal plans against free statutory rights, track 15 freezes and opt-outs, and generate deletion packets in RAM.",
     tags: ["data brokers", "deleteme", "incogni", "credit freeze", "opt out"],
   },
+  {
+    episode: "EP13",
+    title: "Battery Limit vs. Swap Simulator",
+    url: "https://yoxm.github.io/battery-limit-roi-simulator/",
+    category: "Hardware & Network",
+    hook: "Model 1,000-cycle lithium-ion fade, daily unplugged hours lost to an 80% cap, and $99 OEM swap math.",
+    tags: ["battery health", "80 percent limit", "charging", "lithium ion", "iphone battery"],
+  },
 ];
 
 // Each headline has a short emphasized ending. Scenarios are illustrative, not live quotes.
@@ -120,6 +128,7 @@ const STORIES = {
   EP10: ["The cost", "of 1.50%", "Compare fees over time with the Fee-Drag Simulator. Change the balance and assumptions in the full tool."],
   EP11: ["Rent or", "buy?", "Explore how the length of your stay changes the numbers in the break-even simulator."],
   EP12: ["The $129", "broker ransom", "Check off the five free federal credit freezes and generate statutory data-broker deletion letters in RAM."],
+  EP13: ["The 80%", "battery myth", "Compare daily unplugged hours forfeited today against $19.01 of deferred lithium wear over three years."],
 };
 
 // Proprietary Season 1 forensic ratings: Ransom/Impact Stamp, Lock-In Severity (L1–L4), and modeled benchmark gap.
@@ -220,4 +229,96 @@ const INDEX_METRICS = {
     delta: "$645 / 5 yr",
     basis: "$129/yr people-search subscription (0 credit freezes) vs. 5 free FCRA freezes + statutory opt-outs.",
   },
+  EP13: {
+    verdict: "PRE-AGED DAY ONE",
+    tier: 1,
+    lockIn: "L1 · Self-Capped",
+    benchmark: "80% Cap vs. $99 Swap",
+    delta: "$19.01 / 3 yr",
+    basis: "1,971 unplugged top-buffer hours forfeited over 1,095 days to defer 3.84% wear ($19.01 of a $99 swap).",
+  },
 };
+
+// Modeled 5-year household cash leakage across recurring traps audited in Seasons 1–2.
+const AUDIT_ITEMS = [
+  {
+    id: "pdf",
+    episode: "EP01",
+    label: "Annual PDF Editor Suite",
+    rate: "$239.88/yr plan",
+    fix: "Local PDF Studio ($0)",
+    fiveYear: 1199,
+    tier: 3,
+    defaultOn: true,
+  },
+  {
+    id: "docs",
+    episode: "EP07",
+    label: "Office + Cloud Notes Stack",
+    rate: "$219.99/yr bundle",
+    fix: "LibreOffice + Local Markdown ($0)",
+    fiveYear: 1100,
+    tier: 3,
+    defaultOn: true,
+  },
+  {
+    id: "wifi",
+    episode: "EP09",
+    label: "Oversized Gigabit Internet Tier",
+    rate: "$95/mo vs. $45/mo + $128 wired AP",
+    fix: "300 Mbps + Wired Cat6 AP",
+    fiveYear: 2872,
+    tier: 1,
+    defaultOn: true,
+  },
+  {
+    id: "broker",
+    episode: "EP12",
+    label: "Data-Removal Subscription",
+    rate: "$129.00/yr auto-renewal",
+    fix: "5 Free FCRA Freezes + Statutory Opt-Outs",
+    fiveYear: 645,
+    tier: 4,
+    defaultOn: true,
+  },
+  {
+    id: "vpn",
+    episode: "EP08",
+    label: "Auto-Renewed Consumer VPN",
+    rate: "$2.99 intro renewing at $143.88/yr",
+    fix: "HTTPS + Encrypted DNS ($0)",
+    fiveYear: 503,
+    tier: 1,
+    defaultOn: false,
+  },
+  {
+    id: "ink",
+    episode: "EP06",
+    label: "Chipped Cartridge Inkjet (100 pp/mo)",
+    rate: "$597 cartridges vs. $206 dry-toner laser",
+    fix: "Monochrome Dry-Toner Laser",
+    fiveYear: 391,
+    tier: 4,
+    defaultOn: false,
+  },
+  {
+    id: "cloud",
+    episode: "EP04",
+    label: "Multi-TB Cloud Storage (>2 TB Tier)",
+    rate: "5-yr slice of $1,694 decade NAS gap",
+    fix: "Local 2-Bay Home NAS",
+    fiveYear: 847,
+    tier: 2,
+    defaultOn: false,
+  },
+  {
+    id: "fees",
+    episode: "EP10",
+    label: "1.50% Advisor + Fund Fee ($50K Base)",
+    rate: "$735/yr excess skim vs. 0.03% ETF",
+    fix: "0.03% Broad Index ETF",
+    fiveYear: 3675,
+    tier: 2,
+    defaultOn: false,
+  },
+];

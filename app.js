@@ -14,6 +14,208 @@ function sortIndexTools(tools, mode = "lock") {
   });
 }
 
+function computeHouseholdAudit(items, activeIds) {
+  const activeSet = new Set(activeIds);
+  const selected = items.filter((item) => activeSet.has(item.id));
+  const fiveYearTotal = selected.reduce((sum, item) => sum + item.fiveYear, 0);
+  const annualTotal = Math.round(fiveYearTotal / 5);
+  const monthlyTotal = Math.round(fiveYearTotal / 60);
+  const rankedFixes = [...selected].sort((a, b) => b.fiveYear - a.fiveYear || a.episode.localeCompare(b.episode));
+  return {
+    count: selected.length,
+    totalCount: items.length,
+    fiveYearTotal,
+    annualTotal,
+    monthlyTotal,
+    rankedFixes,
+  };
+}
+
+function buildReceiptSpec(mode, payload) {
+  if (mode === "episode") {
+    const { tool, metric } = payload;
+    return {
+      filename: "zero-myth-lab-" + tool.episode.toLowerCase() + "-receipt.png",
+      header: "ZERO MYTH LAB · FORENSIC VERDICT RECEIPT",
+      badge: tool.episode + " · " + tool.category.toUpperCase(),
+      headline: tool.title,
+      stamp: metric.verdict,
+      lockIn: metric.lockIn,
+      tier: metric.tier,
+      impactLabel: "MODELED IMPACT",
+      impactValue: metric.delta,
+      subValue: metric.benchmark,
+      lines: [metric.basis, tool.hook],
+      footerLeft: "Verified offline in browser · 0 bytes uploaded",
+      footerRight: "yoxm.github.io/#" + tool.episode.toLowerCase(),
+    };
+  }
+  const { summary } = payload;
+  const topLines = summary.rankedFixes.length
+    ? summary.rankedFixes.slice(0, 4).map((item) => item.episode + " " + item.label + " -> " + item.fix + " (+$" + item.fiveYear.toLocaleString("en-US") + ")")
+    : ["0 active recurring traps selected. All 8 audited defaults avoided."];
+  return {
+    filename: "zero-myth-lab-household-receipt.png",
+    header: "ZERO MYTH LAB · 60-SECOND HOUSEHOLD CHECKUP",
+    badge: summary.count + " OF " + summary.totalCount + " AUDITED TRAPS ACTIVE",
+    headline: "Household Fine-Print Audit",
+    stamp: summary.fiveYearTotal > 0 ? "RECOVERABLE CASH" : "ZERO LEAKAGE",
+    lockIn: "$" + summary.annualTotal.toLocaleString("en-US") + "/yr · $" + summary.monthlyTotal.toLocaleString("en-US") + "/mo",
+    tier: summary.fiveYearTotal >= 4000 ? 4 : summary.fiveYearTotal > 0 ? 3 : 1,
+    impactLabel: "MODELED 5-YEAR SAVINGS",
+    impactValue: "$" + summary.fiveYearTotal.toLocaleString("en-US") + " / 5 yr",
+    subValue: summary.rankedFixes.length ? "Top fix: " + summary.rankedFixes[0].fix : "100% local / low-fee baseline",
+    lines: topLines,
+    footerLeft: "Computed locally in RAM · 0 bytes uploaded",
+    footerRight: "yoxm.github.io/#audit",
+  };
+}
+
+function wrapCanvasLines(ctx, text, maxWidth) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    const candidate = line ? line + " " + word : word;
+    if (ctx.measureText(candidate).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function downloadReceiptPng(spec, onDone) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const isHigh = spec.tier >= 4;
+  ctx.fillStyle = "#121617";
+  ctx.fillRect(0, 0, 1200, 630);
+
+  ctx.fillStyle = "#171e20";
+  ctx.fillRect(36, 36, 1128, 558);
+  ctx.strokeStyle = isHigh ? "#a94452" : "#4e8a6d";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(36, 36, 1128, 558);
+
+  ctx.fillStyle = "#94efc0";
+  ctx.beginPath();
+  ctx.moveTo(76, 70);
+  ctx.lineTo(108, 70);
+  ctx.lineTo(104, 78);
+  ctx.lineTo(84, 92);
+  ctx.lineTo(106, 92);
+  ctx.lineTo(102, 100);
+  ctx.lineTo(70, 100);
+  ctx.lineTo(74, 92);
+  ctx.lineTo(94, 78);
+  ctx.lineTo(72, 78);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.font = "700 18px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#94efc0";
+  ctx.fillText(spec.header, 124, 91);
+
+  ctx.font = "700 17px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#a8b2b3";
+  ctx.fillText(spec.badge, 74, 146);
+
+  ctx.font = "700 46px -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif";
+  ctx.fillStyle = "#f5f5f0";
+  ctx.fillText(spec.headline, 74, 202);
+
+  ctx.fillStyle = isHigh ? "#2a171b" : "#262116";
+  ctx.strokeStyle = isHigh ? "#a94452" : "#786232";
+  ctx.lineWidth = 2;
+  ctx.fillRect(74, 228, 300, 44);
+  ctx.strokeRect(74, 228, 300, 44);
+  ctx.font = "700 19px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = isHigh ? "#ff9ea8" : "#ffd479";
+  ctx.fillText(spec.stamp, 92, 257);
+
+  ctx.fillStyle = "#1d2627";
+  ctx.strokeStyle = "#3c4849";
+  ctx.fillRect(390, 228, 330, 44);
+  ctx.strokeRect(390, 228, 330, 44);
+  ctx.fillStyle = "#d6dfdf";
+  ctx.fillText(spec.lockIn, 408, 257);
+
+  ctx.fillStyle = "#131a19";
+  ctx.strokeStyle = "#2f443c";
+  ctx.fillRect(744, 130, 382, 166);
+  ctx.strokeRect(744, 130, 382, 166);
+  ctx.font = "700 16px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#a8b2b3";
+  ctx.fillText(spec.impactLabel, 768, 166);
+  ctx.font = "700 44px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#94efc0";
+  ctx.fillText(spec.impactValue, 768, 222);
+  ctx.font = "600 15px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#ffd479";
+  const subLines = wrapCanvasLines(ctx, spec.subValue, 346);
+  ctx.fillText(subLines[0] || "", 768, 264);
+
+  ctx.strokeStyle = "#2b3537";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(74, 322);
+  ctx.lineTo(1126, 322);
+  ctx.stroke();
+
+  ctx.font = "500 21px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#d6dedd";
+  let y = 364;
+  for (const rawLine of spec.lines) {
+    const wrapped = wrapCanvasLines(ctx, rawLine, 1040);
+    for (const seg of wrapped) {
+      if (y > 512) break;
+      ctx.fillText(seg, 74, y);
+      y += 34;
+    }
+  }
+
+  ctx.strokeStyle = "#2b3537";
+  ctx.beginPath();
+  ctx.moveTo(74, 534);
+  ctx.lineTo(1126, 534);
+  ctx.stroke();
+
+  ctx.font = "600 17px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#a8b2b3";
+  ctx.fillText(spec.footerLeft, 74, 568);
+  ctx.fillStyle = "#94efc0";
+  const rightWidth = ctx.measureText(spec.footerRight).width;
+  ctx.fillText(spec.footerRight, 1126 - rightWidth, 568);
+
+  const finishDownload = (href, revoke) => {
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = spec.filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    if (revoke) setTimeout(() => URL.revokeObjectURL(href), 1500);
+    if (onDone) onDone();
+  };
+
+  if (canvas.toBlob) {
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      finishDownload(URL.createObjectURL(blob), true);
+    }, "image/png");
+  } else {
+    finishDownload(canvas.toDataURL("image/png"), false);
+  }
+}
+
 function filterTools(tools, category = "", query = "") {
   const terms = normalizeSearch(query)
     .replace(/\bep(?:isode)?\s*0*(\d+)\b/g, (_, number) => "ep" + number.padStart(2, "0"))
@@ -71,6 +273,7 @@ const topics = {
   EP10: "How a 1.50% advisor and fund fee stack costs $500,000 vs a 0.03% ETF why a 1% investing fee $500k",
   EP11: "Why buying a house takes 10 years to beat rent",
   EP12: "Why $129 data-removal subscriptions never stop billing you bills forever $0 local 0 b uploaded california drop",
+  EP13: "Why the 80% battery limit costs 20% today to save $19 in year 3 80% cap 100% now $99 year-3 swap",
 };
 
 
@@ -81,6 +284,7 @@ const SCENARIOS = {
   EP09: ["How much extra for the faster plan?", 1, 5, 5, "Comparing $95 and $45 a month, before equipment or other fees.", n => "$" + (n * 600).toLocaleString("en-US")],
   EP10: ["How much goes to fees?", 1, 30, 10, "Example with a fixed $10,000 balance at 1% a year. No returns or compounding.", n => "$" + (n * 100).toLocaleString("en-US")],
   EP12: ["What does $129/yr removal cost?", 1, 10, 5, "DeleteMe Individual at $129/yr (0 credit freezes included). Statutory opt-outs and 5 federal FCRA freezes cost $0.", n => "$" + (n * 129).toLocaleString("en-US")],
+  EP13: ["How much top buffer is locked?", 1, 5, 3, "Locking out 20% of a 9.0-hour battery forfeits 1.8 hours/day (~$6.34/yr deferred wear on a $99 swap).", n => Math.round(n * 365 * 1.8).toLocaleString("en-US") + " hrs"],
 };
 const CHECKS = {
   EP03: ["Which sites can this permission cover?", ["activeTab", "All URLs"], ["Temporary access to the active tab after a user action.", "Broad access across supported sites, subject to browser restrictions. Check the extension’s requested permissions."]],
@@ -423,6 +627,161 @@ function initHub() {
     }
   };
   $("#close-copy-dialog").onclick = () => dialog.close();
+  const receiptEpBtn = $("#receipt-ep");
+  if (receiptEpBtn) {
+    receiptEpBtn.onclick = () => {
+      if (!current) return;
+      const metric = INDEX_METRICS[current.episode];
+      if (!metric) return;
+      const spec = buildReceiptSpec("episode", { tool: current, metric });
+      downloadReceiptPng(spec, () => {
+        status.textContent = "Downloaded forensic receipt for " + current.episode;
+      });
+    };
+  }
+
+  const auditList = $("#audit-list");
+  const auditTotal = $("#audit-total");
+  const auditBreakdown = $("#audit-breakdown");
+  const auditFixes = $("#audit-fixes");
+  const presetBtns = [...document.querySelectorAll("[data-preset]")];
+  const receiptAuditBtn = $("#receipt-audit");
+  let activeAuditIds = new Set(AUDIT_ITEMS.filter((item) => item.defaultOn).map((item) => item.id));
+
+  function syncPresetButtons() {
+    const isTypical = AUDIT_ITEMS.every((item) => activeAuditIds.has(item.id) === item.defaultOn);
+    const isAll = activeAuditIds.size === AUDIT_ITEMS.length;
+    const isNone = activeAuditIds.size === 0;
+    presetBtns.forEach((btn) => {
+      const p = btn.dataset.preset;
+      const match = (p === "typical" && isTypical) || (p === "all" && isAll) || (p === "none" && isNone);
+      btn.setAttribute("aria-pressed", String(match));
+    });
+  }
+
+  function renderAudit() {
+    if (!auditList) return;
+    const summary = computeHouseholdAudit(AUDIT_ITEMS, activeAuditIds);
+    auditTotal.textContent = "$" + summary.fiveYearTotal.toLocaleString("en-US");
+    auditBreakdown.textContent = summary.count
+      ? "$" + summary.annualTotal.toLocaleString("en-US") + "/yr · $" + summary.monthlyTotal.toLocaleString("en-US") + "/mo across " + summary.count + (summary.count === 1 ? " active trap" : " active traps")
+      : "$0/yr · 0 active traps selected";
+
+    auditList.replaceChildren(...AUDIT_ITEMS.map((item) => {
+      const on = activeAuditIds.has(item.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "audit-item";
+      btn.dataset.auditId = item.id;
+      btn.setAttribute("aria-pressed", String(on));
+
+      const top = document.createElement("span");
+      top.className = "audit-item-top";
+
+      const check = document.createElement("span");
+      check.className = "audit-check";
+      const box = document.createElement("span");
+      box.className = "audit-box";
+      box.setAttribute("aria-hidden", "true");
+      box.textContent = "✓";
+      const epText = document.createElement("span");
+      epText.textContent = item.episode;
+      check.append(box, epText);
+
+      const leak = document.createElement("span");
+      leak.className = "audit-leak";
+      leak.textContent = "+$" + item.fiveYear.toLocaleString("en-US") + " / 5 yr";
+      top.append(check, leak);
+
+      const name = document.createElement("span");
+      name.className = "audit-name";
+      name.textContent = item.label;
+
+      const rate = document.createElement("span");
+      rate.className = "audit-rate";
+      rate.textContent = item.rate;
+
+      const fixTag = document.createElement("span");
+      fixTag.className = "audit-fix-tag";
+      fixTag.textContent = "Fix: " + item.fix;
+
+      btn.append(top, name, rate, fixTag);
+      btn.addEventListener("click", () => {
+        if (activeAuditIds.has(item.id)) activeAuditIds.delete(item.id);
+        else activeAuditIds.add(item.id);
+        renderAudit();
+      });
+      return btn;
+    }));
+
+    if (summary.rankedFixes.length) {
+      auditFixes.replaceChildren(...summary.rankedFixes.slice(0, 3).map((item) => {
+        const tool = TOOLS.find((t) => t.episode === item.episode);
+        const li = document.createElement("li");
+        li.className = "audit-fix-row";
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "audit-fix-text";
+        const title = document.createElement("span");
+        title.className = "audit-fix-title";
+        title.textContent = item.episode + " · " + item.fix;
+        const saveSpan = document.createElement("span");
+        saveSpan.className = "audit-fix-save";
+        saveSpan.textContent = "Save $" + item.fiveYear.toLocaleString("en-US") + " / 5 yr";
+        textWrap.append(title, saveSpan);
+
+        const openLink = document.createElement("a");
+        openLink.className = "row-open";
+        openLink.href = tool ? tool.url : "#" + item.episode.toLowerCase();
+        if (tool) {
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+        }
+        openLink.textContent = "Tool ↗";
+        li.append(textWrap, openLink);
+        return li;
+      }));
+    } else {
+      const emptyLi = document.createElement("li");
+      emptyLi.className = "audit-fix-row";
+      const msg = document.createElement("span");
+      msg.className = "audit-rate";
+      msg.textContent = "No recurring traps active. Select any item on the left to model its 5-year leakage.";
+      emptyLi.append(msg);
+      auditFixes.replaceChildren(emptyLi);
+    }
+
+    syncPresetButtons();
+  }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.dataset.preset;
+      if (p === "typical") activeAuditIds = new Set(AUDIT_ITEMS.filter((item) => item.defaultOn).map((item) => item.id));
+      else if (p === "all") activeAuditIds = new Set(AUDIT_ITEMS.map((item) => item.id));
+      else activeAuditIds = new Set();
+      renderAudit();
+    });
+  });
+
+  if (receiptAuditBtn) {
+    receiptAuditBtn.onclick = () => {
+      const summary = computeHouseholdAudit(AUDIT_ITEMS, activeAuditIds);
+      const spec = buildReceiptSpec("audit", { summary });
+      downloadReceiptPng(spec, () => {
+        receiptAuditBtn.dataset.done = "";
+        const label = receiptAuditBtn.querySelector("span");
+        if (label) label.textContent = "Receipt Downloaded (.png)";
+        status.textContent = "Downloaded household verdict receipt PNG";
+        setTimeout(() => {
+          receiptAuditBtn.removeAttribute("data-done");
+          if (label) label.textContent = "Download Verdict Receipt (.png)";
+        }, 2000);
+      });
+    };
+  }
+  renderAudit();
+
   $("#reset").onclick = reset;
   $("#clear").onclick = () => { search.value = ""; filter(); search.focus(); };
   search.onfocus = () => {

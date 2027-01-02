@@ -32,6 +32,7 @@ const expectedTools = [
   ["EP10", "Expense Ratio Fee-Drag Simulator", "fee-drag-simulator", "Personal Finance"],
   ["EP11", "Rent vs Buy Break-Even Simulator", "rent-vs-buy-simulator", "Personal Finance"],
   ["EP12", "Data Broker Opt-Out Studio", "data-broker-optout-studio", "Privacy & Security"],
+  ["EP13", "Battery Limit vs. Swap Simulator", "battery-limit-roi-simulator", "Hardware & Network"],
 ];
 
 function makeContext(globals = {}) {
@@ -96,7 +97,7 @@ test("site sources contain no programmatic network APIs", () => {
   }
 });
 
-test("the catalog contains all 12 episodes with exact titles, categories, and URLs in order", () => {
+test("the catalog contains all 13 episodes with exact titles, categories, and URLs in order", () => {
   assert.deepEqual(
     catalog.map(({ episode, title, url, category }) => [episode, title, url, category]),
     expectedTools.map(([episode, title, slug, category]) => [episode, title, `${host}${slug}/`, category]),
@@ -112,7 +113,7 @@ test("category filters return the expected episode IDs", () => {
   assert.deepEqual(episodes("", "  "), expectedTools.map(([episode]) => episode));
   assert.deepEqual(episodes("Privacy & Security", ""), ["EP02", "EP03", "EP05", "EP08", "EP12"]);
   assert.deepEqual(episodes("Documents & Storage", ""), ["EP01", "EP04", "EP07"]);
-  assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09"]);
+  assert.deepEqual(episodes("Hardware & Network", ""), ["EP06", "EP09", "EP13"]);
   assert.deepEqual(episodes("Personal Finance", ""), ["EP10", "EP11"]);
 });
 
@@ -169,6 +170,7 @@ test("episode shortcuts match exactly, including spaced and full-width input", (
   assert.deepEqual(episodes("", "ＥＰ ３"), ["EP03"]);
   assert.deepEqual(episodes("", "ep11"), ["EP11"]);
   assert.deepEqual(episodes("", "ep12"), ["EP12"]);
+  assert.deepEqual(episodes("", "ep13"), ["EP13"]);
   assert.deepEqual(episodes("Personal Finance", "EP1"), []);
 });
 
@@ -190,6 +192,8 @@ test("episode titles and cover phrases are searchable", () => {
   assert.deepEqual(episodes("", "bank tab"), ["EP03"]);
   assert.deepEqual(episodes("", "$2,200"), ["EP07"]);
   assert.deepEqual(episodes("", "bills forever"), ["EP12"]);
+  assert.deepEqual(episodes("", "saves $19") , []);
+  assert.deepEqual(episodes("", "save $19"), ["EP13"]);
 });
 
 test("demos use the episode assumptions", () => {
@@ -199,9 +203,10 @@ test("demos use the episode assumptions", () => {
   assert.equal(scenarios.EP09[5](5), "$3,000");
   assert.equal(scenarios.EP04[5](0), "1,200 GB");
   assert.equal(scenarios.EP12[5](5), "$645");
+  assert.equal(scenarios.EP13[5](3), "1,971 hrs");
 });
 
-test("The Zero Myth Index covers all 12 episodes and sorts by lock-in severity", () => {
+test("The Zero Myth Index covers all 13 episodes and sorts by lock-in severity", () => {
   const metrics = JSON.parse(runInContext("JSON.stringify(INDEX_METRICS)", context));
   for (const [episode] of expectedTools) {
     const m = metrics[episode];
@@ -214,4 +219,54 @@ test("The Zero Myth Index covers all 12 episodes and sorts by lock-in severity",
   assert.deepEqual(byLock.slice(0, 3), ["EP05", "EP06", "EP12"]);
   const byEp = JSON.parse(runInContext("JSON.stringify(sortIndexTools(TOOLS, 'episode').map(t => t.episode))", context));
   assert.deepEqual(byEp, expectedTools.map(([ep]) => ep));
+});
+
+test("60-Second Household Ransom Checkup computes exact 5-year totals and receipt specs offline", () => {
+  const auditItems = JSON.parse(runInContext("JSON.stringify(AUDIT_ITEMS)", context));
+  assert.equal(auditItems.length, 8);
+  const validEpisodes = new Set(expectedTools.map(([ep]) => ep));
+  for (const item of auditItems) {
+    assert.ok(validEpisodes.has(item.episode), item.id);
+    assert.ok(Number.isInteger(item.fiveYear) && item.fiveYear > 0, item.id);
+  }
+
+  const typical = JSON.parse(runInContext(
+    "JSON.stringify(computeHouseholdAudit(AUDIT_ITEMS, AUDIT_ITEMS.filter(i => i.defaultOn).map(i => i.id)))",
+    context,
+  ));
+  assert.equal(typical.count, 4);
+  assert.equal(typical.fiveYearTotal, 5816);
+  assert.equal(typical.annualTotal, 1163);
+  assert.equal(typical.rankedFixes[0].episode, "EP09");
+
+  const allTraps = JSON.parse(runInContext(
+    "JSON.stringify(computeHouseholdAudit(AUDIT_ITEMS, AUDIT_ITEMS.map(i => i.id)))",
+    context,
+  ));
+  assert.equal(allTraps.count, 8);
+  assert.equal(allTraps.fiveYearTotal, 11232);
+  assert.equal(allTraps.rankedFixes[0].episode, "EP10");
+
+  const zeroTraps = JSON.parse(runInContext(
+    "JSON.stringify(computeHouseholdAudit(AUDIT_ITEMS, []))",
+    context,
+  ));
+  assert.equal(zeroTraps.count, 0);
+  assert.equal(zeroTraps.fiveYearTotal, 0);
+
+  const epReceipt = JSON.parse(runInContext(
+    "JSON.stringify(buildReceiptSpec('episode', { tool: TOOLS[11], metric: INDEX_METRICS.EP12 }))",
+    context,
+  ));
+  assert.equal(epReceipt.filename, "zero-myth-lab-ep12-receipt.png");
+  assert.equal(epReceipt.impactValue, "$645 / 5 yr");
+  assert.match(epReceipt.footerRight, /#ep12$/);
+
+  const auditReceipt = JSON.parse(runInContext(
+    "JSON.stringify(buildReceiptSpec('audit', { summary: computeHouseholdAudit(AUDIT_ITEMS, AUDIT_ITEMS.filter(i => i.defaultOn).map(i => i.id)) }))",
+    context,
+  ));
+  assert.equal(auditReceipt.filename, "zero-myth-lab-household-receipt.png");
+  assert.equal(auditReceipt.impactValue, "$5,816 / 5 yr");
+  assert.match(auditReceipt.footerRight, /#audit$/);
 });
